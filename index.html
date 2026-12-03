@@ -106,6 +106,34 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-comment li .pos { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
   .eis-comment li .neg { color: var(--color-bad); font-weight: var(--cds-font-weight-medium); }
   .eis-comment .fine { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); max-width: 80ch; line-height: 1.45; }
+  /* policy measures panel (below the trend chart) */
+  .eis-meas { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); display: flex; flex-direction: column; gap: var(--cds-gap-md); --wgc: var(--color-fg-muted); }
+  .eis-meas .mh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-md); }
+  .eis-meas .mh .t { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .eis-meas .chip { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--cds-font-size-caption); line-height: 1.3; color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: .15rem .6rem; }
+  .eis-meas .chip i { width: .6rem; height: .6rem; border-radius: 3px; flex: none; background: var(--wgc); }
+  .eis-meas .lead { margin: calc(var(--cds-gap-xs) * -1) 0 0; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.45; }
+  .eis-meas .lead b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+  .eis-meas .sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .eis-meas .sl { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); letter-spacing: .02em; }
+  .eis-meas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; max-width: 84ch; }
+  .eis-meas li { border-left: 3px solid var(--wgc); padding: .05rem 0 .05rem .85rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+  .eis-meas .sec.done li { border-left-color: var(--color-ok); }
+  .eis-meas .mt { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); line-height: 1.4; }
+  .eis-meas .mt.plain { font-weight: 400; line-height: 1.5; }
+  .eis-meas .md { font-size: .93rem; line-height: 1.5; color: var(--color-fg-muted); }
+  .eis-meas .mm { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.6; }
+  .eis-meas .mm b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-right: .3rem; }
+  .eis-meas details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); }
+  .eis-meas summary { cursor: pointer; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); }
+  .eis-meas summary:hover { color: var(--color-fg); }
+  .eis-meas summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .eis-meas details[open] > summary { margin-bottom: var(--cds-gap-md); color: var(--color-fg); }
+  .eis-meas details li { border-left-color: var(--color-border-line); }
+  .eis-meas .src { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.45; max-width: 80ch; }
+  .eis-meas.hint { flex-direction: row; align-items: baseline; gap: var(--cds-gap-sm); }
+  .eis-meas.hint .t { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .eis-meas.hint .src { margin: 0; }
   .eis-two { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
   .eis-fact { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.5; }
   .eis-fact b { font-weight: var(--cds-font-weight-medium); }
@@ -212,6 +240,7 @@ body{padding:1.5rem 1rem 3rem;}
     </div>
     <dl class="eis-info" id="ind-info" aria-live="polite"></dl>
     <div class="eis-box" id="chart-line" data-source="trend"></div>
+    <div class="eis-meas" id="ind-measures" aria-live="polite"></div>
     <div class="eis-comment" id="ind-comment"></div>
   </section>
 
@@ -776,6 +805,78 @@ body{padding:1.5rem 1rem 3rem;}
     }
     rows.forEach((r) => { out[r.year].filled = out[r.year].y !== out[r.year].nominal; });
     return out;
+  }
+
+  /* ---------- policy measures (source: EIS_Opatření.xlsx; M = unique measures, ind/blocks reference them by index) ---------- */
+  const MEAS = {"M":[{"t":"Zajištění stabilní podpory výzkumu a vývoje v AI, podpora AI Chairs programu, zapojení do špičkové evropské sítě ELLIS","d":null,"w":"RVVI, MŠMT","y":"2027"},{"t":"Zavedení pozice vládního zmocněnce pro umělou inteligenci","d":null,"w":null,"y":null},{"t":"Rozšíření anglicky vyučovaných programů na českých VŠ v klíčových technologických oborech a/nebo rozšíření anglicky vyučovaných předmětů v českých programech v technologických oborech","d":null,"w":"MŠMT","y":"do 2028"},{"t":"Domácí talent","d":"Specializované AI studijní programy, profesní magistry, střednědobé rekvalifikace pro datovou analytiku a AI v průmyslu, stipendijní program pro studium top českých talentů na špičkových zahraničních školách, podpora vzdělávání v AI a s AI napříč vzdělávací soustavou","w":"MŠMT","y":"do 2028"},{"t":"Etablovat v Česku prestižní zahraniční výzkumný ústav s případnou majetkovou účastí státu a propojit jeho výzkumné aktivity ve vybraných oblastech s průmyslem v regionech","d":null,"w":"MPO","y":"2029"},{"t":"Založení tuzemské pobočky Fraunhofer","d":null,"w":null,"y":null},{"t":"Zavedení stipendií pro špičkové zahraniční studenty v oborech s vysokou přidanou hodnotou na českých vysokých školách a pro špičkové české studenty na zahraničních vysokých školách","d":null,"w":"MŠMT, MPO","y":"do 2028"},{"t":"Zavedení vzdělávací oblasti Člověk a technika do osnov základních škol","d":"Projednat a na základě toho případně realizovat zavedení vzdělávací oblasti Člověk a technika do Rámcového vzdělávacího programu pro základní vzdělávání","w":"MŠMT, MPO","y":"do 2029"},{"t":"Upravit možnosti investic prostředků z 3. důchodového pilíře","d":"Odblokovat investice do akcií a část prostředků do VC pro vyvážené a dynamické fondy i investice do výstavby nového bydlení","w":"MF","y":"do 2030"},{"t":"Zlepšit odpočty na výzkum, vývoj a inovace","d":"Systém nesmí demotivovat a musí být pro firmy předvídatelný","w":null,"y":null},{"t":"Zvyšovat predikovatelnost uznání odpočtů na R&D","d":null,"w":"MF a MPO","y":"do 2028"},{"t":"Podpora spolupráce výzkumné sféry s průmyslem","d":"sponzorované Ph.D. pozice, společné výzkumné laboratoře, podpora vzniku spin-offů","w":"vládní zmocněnec pro AI","y":"do 2027"},{"t":"Nový zákon o výzkumu, vývoji, inovacích a transferu znalostí","d":null,"w":null,"y":null},{"t":"Podpora AI adopce ze strany podniků, zejména SMEs","d":"Vouchery na pilotní projekty s vysokým dopadem dle vzoru AI Discovery Grant a AI Feasibility Voucher od Enterprise Ireland, AI Sandbox infrastruktura a podpora dle vzoru AI Sweden, vytvoření fungujícího nebyrokratického národního rámce implementace AI aktu, vyhodnocení projektů EDIH (European Digital Innovation Hubs) a nastavení navazujících opatření","w":"vládní zmocněnec pro AI","y":"do 2028"},{"t":"Zapojení a spolupráce s investory na financování klíčových evropských projektů „Important Projects of Common European Interest (IPCEIs)“ – zajistit národní spolufinancování na klíčové IPCEI včetně využití evropských fondů; možnost zavedení investiční daňové podpory pro podniky účastnící se IPCEI – například formou daňového odpočtu z uznatelných investičních nákladů, inspirovaného praxí některých členských států","d":null,"w":"MPO","y":"do 2027"},{"t":"OP TAK - výzvy na IPCEI","d":null,"w":null,"y":null},{"t":"Zavést patent boxy – snížené zdanění pro příjmy z licenčních smluv k patentům a IP pro motivaci registrace patentů v ČR oproti odlivu registrací do zahraničí","d":null,"w":"MF","y":"do 2029"},{"t":"Připravovaný program TREND","d":null,"w":null,"y":null},{"t":"Uvedení do praxe systému ESOP","d":null,"w":"MF","y":"do 2026"},{"t":"Startupový zákon","d":"Zajištění zlepšení administrativního a investičního prostředí pro startupy","w":"MPO","y":"do 2027"},{"t":"Podpora zajišťování mezinárodního financování a zahraniční expanze přes mise ministra s přizváním českých startupů do zahraničí","d":null,"w":"MPO","y":"kontinuálně"},{"t":"Restrukturalizace Národní rozvojové banky","d":"Posílení možností emisí cenných papírů, využití k financování bydlení i dopravní, energetické a výzkumné infrastruktury, navýšení objemu fundingu přesměrováním existujících kapitol rozpočtu MO a MD – detaily viz kapitola 5.3.","w":"MF","y":"do 2028"},{"t":"Podpora implementace Unie kapitálových trhů a harmonizace regulace kapitálových trhů a investic s EU","d":null,"w":"MF","y":"kontinuálně"},{"t":"Implementace 28. režimu / EU Inc.","d":"Aktivně se podílet na vyjednávání iniciativy tzv. 28. právního režimu (též pracovně nazývaného EU Inc.) v oblasti korporátního práva a v případě schválení na evropské úrovni jej implementovat","w":"MPO, MSp","y":"kontinuálně"},{"t":"Zjednodušit vstup firem na burzu","d":"Zkrátit IPO proces na 6 měsíců, standardizovat IPO dokumentaci, zjednodušit prospekt emitenta, vytvořit regulační sandbox pro IPO","w":"MF","y":"do 2028"},{"t":"Zavést „fast track“ režim pro velké strategické investice nad 1 mld. Kč (inspirace modelem Německa či Irska; zrychlení a zjednodušení procesu schvalování)","d":null,"w":"MPO","y":"do 2028"},{"t":"Implementace „one-stop-shop“ modelu pro zahraniční investory v ČR; jednotné kontaktní místo zjednoduší interakci mezi investory a státní správou","d":null,"w":"MPO","y":"do 2028"},{"t":"Zavést speciální ekonomické zóny a pobídky dle modelu „Lex Aš“","d":null,"w":"MPO","y":"2028"},{"t":"Zlepšit využívání evropských fondů pro VaVaI","d":"Systematicky podporovat zájmy organizací působících v ČR v čerpání evropských fondů na inovace – podpůrný tým v rámci RVVI s kontaktními místy na jednotlivých ministerstvech pro vyjednávání ve strukturách EU","w":"RVVI, MMR","y":"2028"},{"t":"Implementovat Národní strategii pro kvantové technologie","d":null,"w":"MPO","y":"kontinuálně"},{"t":"Zajistit cenově dostupnou AI infrastrukturu pro českou vědu, státní správu, startupy a SMEs – zajištění národního podílu financování projektu Czech AI Factory a vyhodnocení národního projektu AI Gigafactory (společně s Polskem) a jeho alternativ","d":null,"w":"vládní zmocněnec pro AI, MPO, MŠMT","y":"do 2026"},{"t":"Zřízení mission-oriented AI programu (např. pro onkologii a duševní zdraví) – cílený vládní program inspirovaný modelem DARPA/ARPA-H, zaměřený na průlomové aplikace AI s jasně definovanými cíli, rychlou evaluací a možností ukončení neúspěšných projektů","d":null,"w":"vládní zmocněnec pro AI, ÚV","y":"do konce 2027"},{"t":"Zřízení regulovaného zdravotního datového prostoru pro AI – bezpečný přístup k anonymizovaným klinickým a obrazovým datům pro vývoj a validaci AI řešení vycházející z EHDS","d":null,"w":"MZD","y":"do 2028"},{"t":"Prioritní přístup projektů k AI infrastruktuře – napojení mission-oriented projektů na HPC / evropské AI Gigafactory","d":null,"w":"MPO, MZD","y":"do konce 2027"},{"t":"Trvale zrychlit odpisy","d":"Inspirace modelem Velké Británie, který motivuje k investicím","w":"MPO, MF","y":"úprava do 2027, účinnost od 01/2028"},{"t":"Dokončit revizi rámcových vzdělávacích programů (RVP)","d":"Navázat na revizi RVP pro základní vzdělávání revizí RVP pro střední vzdělání směrem k redukování objemu učiva i většímu propojení s praxí a s důrazem na STEM obory","w":"MŠMT","y":"do 2028"},{"t":"Zefektivnění vízového procesu pro zahraniční studenty a pracovníky s vysokou kvalifikací","d":null,"w":"MV, MŠMT, MPSV, MZV","y":"do 2029"},{"t":"Konec neřízené migrace zavedením nového zákona o pobytu cizinců, který zajistí lepší naplňování potřeb českých zaměstnavatelů i vyšší bezpečnost prostřednictvím jednoduchých, ale striktních kritérií v pobytovém řízení, včetně dohledových mechanismů zaměřených na prevenci zneužívání zahraniční pracovní síly, obcházení pracovněprávních předpisů a sociálního dumpingu","d":null,"w":"MPO, MV, MPSV, MZV","y":"do 2029"},{"t":"Zrychlení vyřizování žádostí o pobytové oprávnění","d":"Zkrácení lhůty na 30 dnů pro vysoce kvalifikované zaměstnance a 60 dnů pro středně a nízko kvalifikované","w":"MV, MPO, MPSV, MZV","y":"do 2029"},{"t":"Snížení administrativní zátěže pobytového řízení skrze digitalizaci v rámci nového zákona o pobytu cizinců","d":null,"w":"MV, MPO, MPSV","y":"do 2029"},{"t":"Snížení administrativní zátěže a zjednodušení nostrifikace a uznávání diplomů a profesních osvědčení ze zahraničí skrze jednotnou digitální platformu","d":null,"w":"MŠMT, MPO","y":"do 2029"},{"t":"Snazší víza pro AI a digitální talenty","d":"Rychlejší imigrační režim (viz opatření v podkapitole Trh práce - REVIZE ZAMĚSTNÁVÁNÍ ZAHRANIČNÍCH PRACOVNÍKŮ)","w":null,"y":null},{"t":"Posilování podnikavosti přes krajská inovační centra","d":"Příspěvek státu při zajištění základních služeb – podpora podnikavosti na školách, spolupráce s vysokými školami a výzkumnými organizacemi na transfer projektech, one stop shop pro začínající podnikatele včetně základního mentoringu","w":"MPO","y":"do 2029"}],"ind":{"1.1.1":{"wg":"wg4","main":[0],"real":[1]},"1.1.2":{"wg":"wg4","main":[2],"real":[]},"1.1.3":{"wg":"wg4","main":[3],"real":[1]},"1.2.1":{"wg":"wg5","main":[4],"real":[5]},"1.2.2":{"wg":"wg5","main":[4],"real":[5]},"1.2.3":{"wg":"wg4","main":[6],"real":[]},"1.3.2":{"wg":"wg4","main":[7],"real":[]},"2.1.1":{"wg":"wg1","main":[0],"real":[]},"2.1.2":{"wg":"wg1","main":[8],"real":[]},"2.1.3":{"wg":"wg3","main":[9],"real":[]},"2.2.1":{"wg":"wg1","main":[9],"real":[]},"2.2.3":{"wg":"wg1","main":[10],"real":[]},"2.3.2":{"wg":"wg4","main":[3],"real":[1]},"3.1.1":{"wg":"wg1","main":[11],"real":[12]},"3.1.2":{"wg":"wg1","main":[13],"real":[1]},"3.2.1":{"wg":"wg1","main":[14],"real":[15]},"3.2.2":{"wg":"wg5","main":[11],"real":[]},"3.2.3":{"wg":"wg4","main":[11],"real":[12]},"3.3.1":{"wg":"wg2","main":[16],"real":[17]},"3.3.3":{"wg":"wg2","main":[16],"real":[17]}},"blocks":{"wg1":{"g":"MF ve spolupráci s MPO a ČNB","z":"Havlíček (Švolba)","all":[18,19,20,21,8,22,23,24,25,26,27]},"wg2":{"g":"předseda RVVI","z":"Kraus, Holoubek, Skyvová, Švejda","all":[28,4,29,30,31,32,33]},"wg3":{"g":"MF","z":"Skyvová, Švejda","all":[10,16,13,34,9,14]},"wg4":{"g":"MŠMT","z":"Váně, Holoubek, Hamplová","all":[35,36,2,6,7,37,38,39,40,41,3]},"wg5":{"g":"MŠMT","z":"Váně, Holoubek, Hamplová","all":[42,0,11]}}};
+
+  function drawMeasures(st) {
+    const box = $('#ind-measures');
+    if (!box) return;
+    box.replaceChildren();
+    box.className = 'eis-meas';
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const code = st.indicator;
+    const rec = MEAS.ind[code];
+    if (!rec) {
+      box.classList.add('hint');
+      box.append(mk('div', 't', L('Policy measures', 'Opatření')));
+      box.append(mk('div', 'src', code === 'ALL'
+        ? L('Select an indicator above to see the measures linked to it (available for ' + Object.keys(MEAS.ind).length + ' indicators).',
+            'Vyberte nahoře ukazatel a zobrazí se související opatření (k dispozici u ' + Object.keys(MEAS.ind).length + ' ukazatelů).')
+        : L('No policy measures are listed for this indicator in the source (EIS_Opatření).',
+            'K tomuto ukazateli nejsou v podkladech (EIS_Opatření) uvedena žádná opatření.')));
+      return;
+    }
+    const blk = MEAS.blocks[rec.wg];
+    box.style.setProperty('--wgc', wgColor(rec.wg));
+    const head = mk('div', 'mh');
+    head.append(mk('div', 't', L('Policy measures', 'Opatření')));
+    const chip = mk('span', 'chip'); chip.append(mk('i'), document.createTextNode(wgName(rec.wg)));
+    head.append(chip);
+    box.append(head);
+    if (blk && (blk.g || blk.z)) {
+      const lead = mk('p', 'lead');
+      const add = (label, val) => { if (!val) return; if (lead.childNodes.length) lead.append(' · '); lead.append(mk('b', null, label + ' '), document.createTextNode(val)); };
+      add(L('Block lead:', 'Garant bloku:'), blk.g);
+      add(L('Rapporteur:', 'Zpravodaj:'), blk.z);
+      box.append(lead);
+    }
+    const item = (m) => {
+      const li = mk('li');
+      const long = !m.d && m.t.length > 110;
+      li.append(mk('div', 'mt' + (long ? ' plain' : ''), m.t));
+      if (m.d) li.append(mk('div', 'md', m.d));
+      if (m.w || m.y) {
+        const mm = mk('div', 'mm');
+        if (m.w) { const s = mk('span'); s.append(mk('b', null, L('Lead', 'Gesce')), document.createTextNode(m.w)); mm.append(s); }
+        if (m.y) { const s = mk('span'); s.append(mk('b', null, L('Timing', 'Termín')), document.createTextNode(m.y)); mm.append(s); }
+        li.append(mm);
+      }
+      return li;
+    };
+    const section = (label, ids, cls) => {
+      if (!ids.length) return;
+      const sec = mk('div', 'sec' + (cls ? ' ' + cls : ''));
+      sec.append(mk('div', 'sl', label));
+      const ul = mk('ul');
+      ids.forEach((i) => ul.append(item(MEAS.M[i])));
+      sec.append(ul);
+      box.append(sec);
+    };
+    section(L('Measures from the HS', 'Opatření z HS'), rec.main);
+    section(L('Implemented measures', 'Realizovaná opatření'), rec.real, 'done');
+    const shown = new Set(rec.main.concat(rec.real));
+    const rest = (blk ? blk.all : []).filter((i) => !shown.has(i));
+    if (rest.length) {
+      const det = mk('details');
+      det.append(mk('summary', null, L('Other measures of this thematic block (' + rest.length + ')', 'Další opatření tohoto tematického bloku (' + rest.length + ')')));
+      const ul = mk('ul');
+      rest.forEach((i) => ul.append(item(MEAS.M[i])));
+      det.append(ul);
+      box.append(det);
+    }
+    box.append(mk('div', 'src', L('Source: EIS_Opatření (work groups). Measure texts are shown in Czech, as in the source.', 'Zdroj: EIS_Opatření (pracovní skupiny).')));
   }
 
   /* ---------- indicator description, coverage and breaks ---------- */
@@ -1628,6 +1729,7 @@ body{padding:1.5rem 1rem 3rem;}
     safe(syncIndicator, st);
     safe(drawInfo, st);
     safe(drawLine, st);
+    safe(drawMeasures, st);
     safe(drawRank, st);
     safe(drawSubsetControl, st);
     safe(drawWgLegend, st);
