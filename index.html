@@ -106,6 +106,53 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-comment li .pos { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
   .eis-comment li .neg { color: var(--color-bad); font-weight: var(--cds-font-weight-medium); }
   .eis-comment .fine { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); max-width: 80ch; line-height: 1.45; }
+  .eis-comment[hidden] { display: none; }
+  .eis-desc .ds { display: flex; flex-direction: column; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-md); min-width: 0; }
+  .eis-desc .ds > .t { font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--color-fg); padding-bottom: .35rem; border-bottom: 2px solid var(--color-border-line); margin-bottom: .2rem; }
+  .eis-desc .sub { font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--color-fg); margin-top: .7rem; }
+  .eis-desc .body, .eis-desc ul, .eis-desc .fine { max-width: none; }
+  .eis-desc .body, .eis-desc li { font-size: .875rem; line-height: 1.5; }
+  .eis-desc .body b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .eis-desc .fields { --fc: var(--eis-accent); --fl: color-mix(in srgb, var(--fc) 22%, var(--color-border-line)); margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: color-mix(in srgb, var(--fc) 6%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); overflow: hidden; }
+  @media (min-width: 720px) { .eis-desc .fields { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } .eis-desc .fields .f.w2 { grid-column: span 2; } }
+  .eis-desc .fields.warn { --fc: var(--color-warn); }
+  .eis-desc .fields dd { white-space: pre-line; }
+  .eis-desc .fields.c1 { --fc: color-mix(in srgb, var(--eis-accent) 50%, var(--color-ok)); }
+  .eis-desc .fields .f { box-shadow: 1px 1px 0 0 var(--fl); padding: .65rem .9rem .75rem; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+  .eis-desc .fields dt { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); }
+  .eis-desc .fields dd { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--color-fg); overflow-wrap: anywhere; }
+  .eis-desc .fields .f.title { grid-column: 1 / -1; background: color-mix(in srgb, var(--fc) 13%, var(--color-panel)); }
+  .eis-desc .fields .f.title dd { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+  .eis-desc .fields .f.jump { background: color-mix(in srgb, var(--color-warn) 11%, var(--color-panel)); }
+  .eis-desc .fields .f.jump dt { color: color-mix(in srgb, var(--color-warn) 80%, var(--color-fg)); }
+  .eis-desc .tw { overflow-x: auto; }
+  .eis-desc table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.4; }
+  .eis-desc th, .eis-desc td { text-align: left; vertical-align: top; padding: .4rem .7rem .4rem 0; border-bottom: 1px solid var(--color-border-line); }
+  .eis-desc th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .eis-desc table.num { width: auto; min-width: 0; }
+  .eis-desc .n { text-align: right; font-variant-numeric: tabular-nums; padding-left: .9rem; }
+  .eis-desc td.n { white-space: nowrap; }
+  .eis-desc .tw.card { --fc: color-mix(in srgb, var(--eis-accent) 55%, var(--color-bad)); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--fc) 4%, var(--color-panel)); }
+  .eis-desc .tw.card table { width: 100%; }
+  .eis-desc .tw.card th, .eis-desc .tw.card td { padding: .5rem .85rem; border-bottom: 1px solid color-mix(in srgb, var(--fc) 14%, var(--color-border-line)); }
+  .eis-desc .tw.card tbody tr:last-child td { border-bottom: 0; }
+  .eis-desc .tw.card th { background: color-mix(in srgb, var(--fc) 12%, var(--color-panel)); font-size: .78rem; font-weight: 700; line-height: 1.3; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); vertical-align: bottom; }
+  .eis-desc .tw.card tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--fc) 5%, transparent); }
+  .eis-desc .tw.card tbody tr:last-child td { background: color-mix(in srgb, var(--fc) 13%, var(--color-panel)); font-weight: 700; }
+  .eis-desc .tw.card td.key { font-weight: 700; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); }
+  .eis-desc .callout { --fc: var(--eis-accent); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--fc) 9%, var(--color-panel)); padding: .65rem 1rem .75rem; display: flex; flex-direction: column; gap: .25rem; }
+  .eis-desc .callout .cl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); }
+  .eis-desc .callout .body { font-size: .95rem; font-weight: 600; }
+  .eis-desc .cg { --fc: var(--color-fg-muted); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--fc) 5%, var(--color-panel)); padding: .75rem 1rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+  .eis-desc .cg.warn { --fc: var(--color-warn); }
+  .eis-desc .cg.ok { --fc: var(--color-ok); }
+  .eis-desc .cg.acc { --fc: var(--eis-accent); }
+  .eis-desc .cg .sub { margin: 0; font-size: 1.05rem; color: color-mix(in srgb, var(--fc) 80%, var(--color-fg)); }
+  .eis-desc .cg .sub2 { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--fc) 80%, var(--color-fg)); margin-top: .1rem; }
+  .eis-desc .cg ul { list-style: none; padding-left: 0; gap: .45rem; }
+  .eis-desc .cg li { position: relative; padding-left: 1.1rem; }
+  .eis-desc .cg li::before { content: ''; position: absolute; left: .15rem; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--fc); }
+  .eis-desc .cg li b { color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); }
   /* policy measures panel (below the trend chart) */
   .eis-meas { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); display: flex; flex-direction: column; gap: var(--cds-gap-md); --wgc: var(--color-fg-muted); }
   .eis-meas .mh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-md); }
@@ -1000,12 +1047,105 @@ body{padding:1.5rem 1rem 3rem;}
       rep + ' z ' + n + ' let opakuje hodnotu předchozího roku (prázdné body), takže část pohybu mezi roky odráží okamžik, kdy se použijí nové výsledky šetření či data, nikoli postupnou změnu.') : '';
     return { items: out, note };
   }
-  function drawComment() {
+  /* "Popis" panel: content of the per-indicator Word documents (structure: sections of blocks;
+     block = ['t', rows] table with header row | ['f', [[label, value, colspan], ...]] field card | ['sub', text] subheading | ['p', lead, text] paragraph | ['ul', [[lead, text], ...]] list).
+     Built with /tmp/eis_work/desc/docx2desc.py; indicators without an entry keep the empty placeholder, the summary score shows nothing. */
+  const DESC = {
+    '2.1.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Indikátor","2.1.3 Přímá a nepřímá vládní podpora VaV",1],["Výpočet","(Daňové úlevy + výdaje na VaV financované vládou) / HDP",1],["Úprava výpočtu","Není",1],["Poznámky","Vázáno na podporu soukromého sektoru",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a)",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty\n(není to výběrové setřeni)",1]]],["f",[["Skoky v datech","Přímá podpora tvoří zhruba 2/3 poklesu českého ukazatele v letech 2015–2022 (65 %); na divergenci vůči EU se podílí asi polovinou (51 %). Do roku 2020 vysvětluje divergenci hlavně daňový odpočet, od roku 2021 přímá podpora.\nV posledních třech měřených letech 2020-2022 se poměr snížil kvůli zvyšování HDP (z toho 80% růstu jde na vrub inflace), přestože se podpora zvýšila.",2],["Zpoždění prvních dopadů po implementaci opatření","Zpoždění až 5 let: ročník 2026 odráží rok 2022 + 1 rok (rozpočet).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Přímá podpora podnikového VaV (mil. Kč)","Daňové pobídky – odpočet na VaV (mil. Kč)","Podpora celkem (mil. Kč)","HDP nominálně (mil. Kč)","Podpora celkem / HDP"],["2019","2015","3 658,1","2 530,2","6 188,3","4 651 813","0,1330"],["2020","2016","2 995,6","2 390,0","5 385,6","4 843 030","0,1112"],["2021","2017","3 991,4","2 519,4","6 510,8","5 179 344","0,1257"],["2022","2018","4 447,2","2 589,7","7 036,9","5 475 773","0,1285"],["2023","2019","4 683,5","2 736,6","7 420,1","5 888 869","0,1260"],["2024","2020","4 698,9","2 110,0","6 808,9","5 828 318","0,1168"],["2025","2021","4 537,5","2 442,7","6 980,2","6 307 755","0,1107"],["2026","2022","4 203,3","3 110,7","7 314,0","7 049 872","0,1037"]]],["sub","Simulace dat"],["ul",[["Potřebná změna k úrovni EU:","Potřebná změna k úrovni EU v roce 2022: je o cca 5,6 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně přímé nebo daňové podpory podnikového VaV → zhruba o 1/5 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["ul",[["","Zjednodušit a zatraktivnit odpočet na VaV (předběžná závazná posouzení, snazší uplatnění pro MSP, případně vyšší sazba); rozpočtově se projeví jako daňový výdaj."],["","Indexovat přímou podporu podnikového VaV (TA ČR, OP TAK) s nominálním HDP."],["","Zvýšeni prime podpory bude mít mírný pozitivní dopad i na indikátor 2.2.1 R&D expenditure in the business sector, kde tvoří vládní podpora VaV cca 5-10 % zdrojů na výdaje."]]]]}]
+  };
+  let descOpen = false, descCode = null;
+  function drawComment(code) {
     const box = $('#ind-comment');
     box.replaceChildren();
-    const h = document.createElement('div'); h.className = 't'; h.textContent = L('Description:', 'Popis:');
-    const p = document.createElement('p'); p.className = 'body'; p.textContent = L('(empty)', '(prázdné)');
-    box.append(h, p);
+    if (code !== descCode) { descCode = code; descOpen = false; }   // collapsed again whenever the indicator changes
+    box.hidden = code === 'ALL';
+    if (box.hidden) return;
+    const secs = DESC[code];
+    if (!secs) {
+      const h = document.createElement('div'); h.className = 't'; h.textContent = L('Description:', 'Popis:');
+      const p = document.createElement('p'); p.className = 'body'; p.textContent = L('(empty)', '(prázdné)');
+      box.append(h, p);
+      return;
+    }
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const lead = (parent, ld, txt) => { if (ld) { parent.append(el('b', null, ld), document.createTextNode(' ')); } parent.append(document.createTextNode(txt)); };
+    const det = el('details', 'eis-desc');
+    det.open = descOpen;
+    det.append(el('summary', null, L('Description', 'Popis')));
+    if (LANG !== 'cs') det.append(el('p', 'fine', 'The description is available in Czech only.'));
+    secs.forEach((s) => {
+      const sec = el('div', 'ds');
+      let nCards = 0, grp = null;
+      sec.append(el('div', 't', s.h));
+      s.b.forEach((b) => {
+        if (b[0] === 'f') {
+          grp = null;
+          const dl = el('dl', 'fields c' + (nCards++ % 2));
+          const isJump = (l) => /skoky|zpoždění/i.test(l);
+          let cols = 0;
+          b[1].forEach(([label, value, span]) => {
+            const title = label === 'Indikátor';
+            const f = el('div', 'f' + (title ? ' title' : isJump(label) ? ' jump' : '') + (!title && span > 1 ? ' w2' : ''));
+            f.append(el('dt', null, label), el('dd', null, value));
+            dl.append(f);
+            if (!title) cols += span || 1;
+          });
+          if (b[1].every((x) => isJump(x[0]))) dl.classList.add('warn');
+          dl.style.setProperty('--cols', Math.min(Math.max(cols, 1), 4));
+          sec.append(dl);
+        } else if (b[0] === 't') {
+          const isNum = (c) => /\d/.test(c) && /^[\d\s\u00a0,.\-–+%]+$/.test(c);
+          const numCol = b[1][0].map((_, j) => b[1].length > 1 && b[1].slice(1).every((r) => isNum(r[j])));
+          if (b[1].length === 2 && !numCol.some(Boolean)) {
+            // header + one text row (the "basic description" tables): label above value, in a card grid
+            const dl = el('dl', 'fields c' + (nCards++ % 2));
+            b[1][0].forEach((label, j) => {
+              const f = el('div', label === 'Indikátor' ? 'f title' : label === 'Skoky v datech' ? 'f jump' : 'f');
+              f.append(el('dt', null, label), el('dd', null, b[1][1][j]));
+              dl.append(f);
+            });
+            sec.append(dl);
+            return;
+          }
+          grp = null;
+          const wrap = el('div', 'tw card'), tb = el('table');
+          if (numCol.some(Boolean)) tb.className = 'num';
+          const thead = el('thead'), tbody = el('tbody');
+          const keyCol = !numCol.some(Boolean) ? -1 : b[1][0].indexOf('Normalizace') >= 0 ? b[1][0].indexOf('Normalizace') : b[1][0].length - 1;   // emphasised value column
+          b[1].forEach((row, i) => {
+            const tr = el('tr');
+            row.forEach((c, j) => {
+              const cell = el(i === 0 ? 'th' : 'td', [numCol[j] && 'n', j === keyCol && 'key'].filter(Boolean).join(' ') || null, c);
+              if (i === 0) cell.scope = 'col';
+              tr.append(cell);
+            });
+            (i === 0 ? thead : tbody).append(tr);
+          });
+          tb.append(thead, tbody);
+          wrap.append(tb); sec.append(wrap);
+        } else if (b[0] === 'sub') {
+          if (grp && !grp.body) grp.append(el('div', 'sub2', b[1]));   // heading directly under a heading: second level inside the same card
+          else {
+            grp = el('div', 'cg ' + (/pozor|riziko|upozorn/i.test(b[1]) ? 'warn' : /cílit|interven|doporuč/i.test(b[1]) ? 'ok' : /simulac/i.test(b[1]) ? 'acc' : ''));
+            grp.body = false;
+            grp.append(el('div', 'sub', b[1]));
+            sec.append(grp);
+          }
+        } else if (b[0] === 'p') {
+          if (grp) { const p = el('p', 'body'); lead(p, b[1], b[2]); grp.append(p); grp.body = true; }
+          else if (b[1]) { const co = el('div', 'callout'); co.append(el('div', 'cl', b[1].replace(/:$/, '')), el('p', 'body', b[2])); sec.append(co); }
+          else sec.append(el('p', 'body', b[2]));
+        } else if (b[0] === 'ul') {
+          const ul = el('ul');
+          b[1].forEach((it) => { const li = el('li'); lead(li, it[0], it[1]); ul.append(li); });
+          (grp || sec).append(ul);
+          if (grp) grp.body = true;
+        }
+      });
+      det.append(sec);
+    });
+    det.addEventListener('toggle', () => { descOpen = det.open; });
+    box.append(det);
   }
 
   /* ---------- chart 1: lines ---------- */
@@ -1020,7 +1160,7 @@ body{padding:1.5rem 1rem 3rem;}
       ? L('Trends: Czechia and the EU benchmark, year by year', 'Trendy: Česko a průměr EU podle let')
       : L('Trends in ' + one.code + ' ' + one.name + ': Czechia and the EU, year by year', 'Trendy v ukazateli ' + one.code + ' ' + one.name + ': Česko a EU podle let');
     const rows = tr.map((r) => ({ year: +r.year, idx: +r.cz_idx, eu: +r.eu_idx, rel: +r.cz_rel, czn: r.cz_norm, eun: r.eu_norm, carried: !!r.carried })).sort((a, b) => a.year - b.year);
-    drawComment(rows, one.code === 'ALL', one.code + ' ' + one.name, cur ? 'cur' : 'base');
+    drawComment(one.code);
     const imeta = dash.data('indmeta');
     const mm = imeta.status === 'ok' ? imeta.data.find((r) => r.code === one.code) : null;
     const dyMap = mm ? dataYearMap(one.code, rows, rows[rows.length - 1].year - mm.latest) : null;
