@@ -111,20 +111,15 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-desc .ds > .t { font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--color-fg); padding-bottom: .35rem; border-bottom: 2px solid var(--color-border-line); margin-bottom: .2rem; }
   .eis-desc .sub { font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--color-fg); margin-top: .7rem; }
   .eis-desc .body, .eis-desc ul, .eis-desc .fine { max-width: none; }
-  .eis-desc .body, .eis-desc li { font-size: .875rem; line-height: 1.5; }
+  .eis-desc .body, .eis-desc li { font-size: .875rem; line-height: 1.5; color: var(--color-fg); }
   .eis-desc .body b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-  .eis-desc .fields { --fc: var(--eis-accent); --fl: color-mix(in srgb, var(--fc) 22%, var(--color-border-line)); margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: color-mix(in srgb, var(--fc) 6%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); overflow: hidden; }
+  .eis-desc .fields { margin: 0 0 .5rem; display: grid; grid-template-columns: 1fr; gap: .7rem 1.6rem; }
   @media (min-width: 720px) { .eis-desc .fields { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } .eis-desc .fields .f.w2 { grid-column: span 2; } }
-  .eis-desc .fields.warn { --fc: var(--color-warn); }
-  .eis-desc .fields dd { white-space: pre-line; }
-  .eis-desc .fields.c1 { --fc: color-mix(in srgb, var(--eis-accent) 50%, var(--color-ok)); }
-  .eis-desc .fields .f { box-shadow: 1px 1px 0 0 var(--fl); padding: .65rem .9rem .75rem; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-  .eis-desc .fields dt { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); }
-  .eis-desc .fields dd { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--color-fg); overflow-wrap: anywhere; }
-  .eis-desc .fields .f.title { grid-column: 1 / -1; background: color-mix(in srgb, var(--fc) 13%, var(--color-panel)); }
+  .eis-desc .fields .f { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+  .eis-desc .fields dt { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: color-mix(in srgb, var(--eis-accent) 85%, var(--color-fg)); }
+  .eis-desc .fields dd { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--color-fg); overflow-wrap: anywhere; white-space: pre-line; }
+  .eis-desc .fields .f.title { grid-column: 1 / -1; }
   .eis-desc .fields .f.title dd { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
-  .eis-desc .fields .f.jump { background: color-mix(in srgb, var(--color-warn) 11%, var(--color-panel)); }
-  .eis-desc .fields .f.jump dt { color: color-mix(in srgb, var(--color-warn) 80%, var(--color-fg)); }
   .eis-desc .tw { overflow-x: auto; }
   .eis-desc table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.4; }
   .eis-desc th, .eis-desc td { text-align: left; vertical-align: top; padding: .4rem .7rem .4rem 0; border-bottom: 1px solid var(--color-border-line); }
@@ -145,6 +140,11 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-desc .callout .body { font-size: .95rem; font-weight: 600; }
   .eis-desc .cg { --fc: var(--color-fg-muted); border: 1px solid color-mix(in srgb, var(--fc) 28%, var(--color-border-line)); border-left: 5px solid var(--fc); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--fc) 5%, var(--color-panel)); padding: .75rem 1rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
   .eis-desc .cg.warn { --fc: var(--color-warn); }
+  .eis-desc .cg.neutral { --fc: var(--color-fg-muted); border-left-width: 1px; background: transparent; }
+  .eis-desc .cg.neutral .sub { color: var(--color-fg); }
+  .eis-desc .cg.neutral .sub.next { margin-top: .6rem; padding-top: .8rem; border-top: 1px solid var(--color-border-line); }
+  .eis-desc .cg.neutral li b { color: var(--color-fg); }
+  .eis-desc li b { font-weight: 400; }
   .eis-desc .cg.ok { --fc: var(--color-ok); }
   .eis-desc .cg.acc { --fc: var(--eis-accent); }
   .eis-desc .cg .sub { margin: 0; font-size: 1.05rem; color: color-mix(in srgb, var(--fc) 80%, var(--color-fg)); }
@@ -162,8 +162,7 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-meas .sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
   .eis-meas .sl { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); letter-spacing: .02em; }
   .eis-meas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
-  .eis-meas li { border-left: 3px solid var(--wgc); padding: .05rem 0 .05rem .85rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-  .eis-meas .sec.done li { border-left-color: var(--color-ok); }
+  .eis-meas li { padding: .05rem 0; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
   .eis-meas .mt { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); line-height: 1.4; }
   .eis-meas .mt.plain { font-weight: 400; line-height: 1.5; }
   .eis-meas .md { font-size: .93rem; line-height: 1.5; color: var(--color-fg-muted); }
@@ -1051,7 +1050,7 @@ body{padding:1.5rem 1rem 3rem;}
      block = ['t', rows] table with header row | ['f', [[label, value, colspan], ...]] field card | ['sub', text] subheading | ['p', lead, text] paragraph | ['ul', [[lead, text], ...]] list).
      Built with /tmp/eis_work/desc/docx2desc.py; indicators without an entry keep the empty placeholder, the summary score shows nothing. */
   const DESC = {
-    '2.1.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Indikátor","2.1.3 Přímá a nepřímá vládní podpora VaV",1],["Výpočet","(Daňové úlevy + výdaje na VaV financované vládou) / HDP",1],["Úprava výpočtu","Není",1],["Poznámky","Vázáno na podporu soukromého sektoru",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a)",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty\n(není to výběrové setřeni)",1]]],["f",[["Skoky v datech","Přímá podpora tvoří zhruba 2/3 poklesu českého ukazatele v letech 2015–2022 (65 %); na divergenci vůči EU se podílí asi polovinou (51 %). Do roku 2020 vysvětluje divergenci hlavně daňový odpočet, od roku 2021 přímá podpora.\nV posledních třech měřených letech 2020-2022 se poměr snížil kvůli zvyšování HDP (z toho 80% růstu jde na vrub inflace), přestože se podpora zvýšila.",2],["Zpoždění prvních dopadů po implementaci opatření","Zpoždění až 5 let: ročník 2026 odráží rok 2022 + 1 rok (rozpočet).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Přímá podpora podnikového VaV (mil. Kč)","Daňové pobídky – odpočet na VaV (mil. Kč)","Podpora celkem (mil. Kč)","HDP nominálně (mil. Kč)","Podpora celkem / HDP"],["2019","2015","3 658,1","2 530,2","6 188,3","4 651 813","0,1330"],["2020","2016","2 995,6","2 390,0","5 385,6","4 843 030","0,1112"],["2021","2017","3 991,4","2 519,4","6 510,8","5 179 344","0,1257"],["2022","2018","4 447,2","2 589,7","7 036,9","5 475 773","0,1285"],["2023","2019","4 683,5","2 736,6","7 420,1","5 888 869","0,1260"],["2024","2020","4 698,9","2 110,0","6 808,9","5 828 318","0,1168"],["2025","2021","4 537,5","2 442,7","6 980,2","6 307 755","0,1107"],["2026","2022","4 203,3","3 110,7","7 314,0","7 049 872","0,1037"]]],["sub","Simulace dat"],["ul",[["Potřebná změna k úrovni EU:","Potřebná změna k úrovni EU v roce 2022: je o cca 5,6 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně přímé nebo daňové podpory podnikového VaV → zhruba o 1/5 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["ul",[["","Zjednodušit a zatraktivnit odpočet na VaV (předběžná závazná posouzení, snazší uplatnění pro MSP, případně vyšší sazba); rozpočtově se projeví jako daňový výdaj."],["","Indexovat přímou podporu podnikového VaV (TA ČR, OP TAK) s nominálním HDP."],["","Zvýšeni prime podpory bude mít mírný pozitivní dopad i na indikátor 2.2.1 R&D expenditure in the business sector, kde tvoří vládní podpora VaV cca 5-10 % zdrojů na výdaje."]]]]}]
+    '2.1.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","(Daňové úlevy + výdaje na VaV financované vládou) / HDP",1],["Úprava výpočtu","Není",1],["Poznámky","Vázáno na podporu soukromého sektoru",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a)",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty\n(není to výběrové setřeni)",1]]],["f",[["Skoky v datech","Přímá podpora tvoří zhruba 2/3 poklesu českého ukazatele v letech 2015–2022 (65 %); na divergenci vůči EU se podílí asi polovinou (51 %). Do roku 2020 vysvětluje divergenci hlavně daňový odpočet, od roku 2021 přímá podpora. V posledních třech měřených letech 2020-2022 se poměr snížil kvůli zvyšování HDP (z toho 80% růstu jde na vrub inflace), přestože se podpora zvýšila.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Přímá podpora podnikového VaV (mil. Kč)","Daňové pobídky – odpočet na VaV (mil. Kč)","Podpora celkem (mil. Kč)","HDP nominálně (mil. Kč)","Podpora celkem / HDP"],["2019","2015","3 658,1","2 530,2","6 188,3","4 651 813","0,1330"],["2020","2016","2 995,6","2 390,0","5 385,6","4 843 030","0,1112"],["2021","2017","3 991,4","2 519,4","6 510,8","5 179 344","0,1257"],["2022","2018","4 447,2","2 589,7","7 036,9","5 475 773","0,1285"],["2023","2019","4 683,5","2 736,6","7 420,1","5 888 869","0,1260"],["2024","2020","4 698,9","2 110,0","6 808,9","5 828 318","0,1168"],["2025","2021","4 537,5","2 442,7","6 980,2","6 307 755","0,1107"],["2026","2022","4 203,3","3 110,7","7 314,0","7 049 872","0,1037"]]],["sub","Simulace dat"],["ul",[["Potřebná změna k úrovni EU:","Potřebná změna k úrovni EU v roce 2022: je o cca 5,6 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně přímé nebo daňové podpory podnikového VaV → zhruba o 1/5 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["ul",[["","Zjednodušit a zatraktivnit odpočet na VaV (předběžná závazná posouzení, snazší uplatnění pro MSP, případně vyšší sazba); rozpočtově se projeví jako daňový výdaj."],["","Indexovat přímou podporu podnikového VaV (TA ČR, OP TAK) s nominálním HDP."],["","Zvýšeni prime podpory bude mít mírný pozitivní dopad i na indikátor 2.2.1 R&D expenditure in the business sector, kde tvoří vládní podpora VaV cca 5-10 % zdrojů na výdaje."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění až 5 let: ročník 2026 odráží rok 2022 + 1 rok (rozpočet)."]]}]
   };
   let descOpen = false, descCode = null;
   function drawComment(code) {
@@ -1075,7 +1074,7 @@ body{padding:1.5rem 1rem 3rem;}
     if (LANG !== 'cs') det.append(el('p', 'fine', 'The description is available in Czech only.'));
     secs.forEach((s) => {
       const sec = el('div', 'ds');
-      let nCards = 0, grp = null;
+      let nCards = 0, grp = null, shared = null;
       sec.append(el('div', 't', s.h));
       s.b.forEach((b) => {
         if (b[0] === 'f') {
@@ -1125,8 +1124,13 @@ body{padding:1.5rem 1rem 3rem;}
           wrap.append(tb); sec.append(wrap);
         } else if (b[0] === 'sub') {
           if (grp && !grp.body) grp.append(el('div', 'sub2', b[1]));   // heading directly under a heading: second level inside the same card
-          else {
-            grp = el('div', 'cg ' + (/pozor|riziko|upozorn/i.test(b[1]) ? 'warn' : /cílit|interven|doporuč/i.test(b[1]) ? 'ok' : /simulac/i.test(b[1]) ? 'acc' : ''));
+          else if (/simulac|cílit|interven|doporuč|zpoždění/i.test(b[1])) {
+            // simulation, interventions and delay: one shared neutral box, headings separated by a line
+            if (!shared) { shared = el('div', 'cg neutral'); sec.append(shared); }
+            shared.append(el('div', 'sub' + (shared.children.length ? ' next' : ''), b[1]));
+            shared.body = false; grp = shared;
+          } else {
+            grp = el('div', 'cg ' + (/pozor|riziko|upozorn/i.test(b[1]) ? 'warn' : 'neutral'));
             grp.body = false;
             grp.append(el('div', 'sub', b[1]));
             sec.append(grp);
