@@ -6,7 +6,7 @@
 :root{
   color-scheme: light dark;
   --color-fg:#1f2328; --color-fg-muted:#656d76; --color-bg:#f6f5f2; --color-panel:#ffffff; --color-border-line:#dcd9d2;
-  --eis-accent:#2a5fc4; --color-ok:#1a7f4b; --color-bad:#c4352b; --color-warn:#d9730d;
+  --eis-accent:#2a5fc4; --eis-eu:#e07b39; --color-ok:#1a7f4b; --color-bad:#c4352b; --color-warn:#d9730d;
   --cds-text-secondary:#57606a; --cds-surface-popover:#ffffff; --cds-border:#cfccc4; --cds-shadow-popover:0 4px 14px rgba(0,0,0,.14);
   --cds-chart-grid:#e6e3dc; --cds-chart-axis:#8a8f96; --cds-chart-muted:#b4b8be; --cds-chart-reference:#8a8f96;
   --cds-gap-xs:.25rem; --cds-gap-sm:.5rem; --cds-gap-md:.75rem; --cds-gap-lg:1.25rem;
@@ -18,7 +18,7 @@
 }
 @media (prefers-color-scheme: dark){:root{
   --color-fg:#e8e6e1; --color-fg-muted:#a1a6ad; --color-bg:#1b1b1a; --color-panel:#252524; --color-border-line:#3a3a38;
-  --eis-accent:#7aa7f5; --color-ok:#4cc38a; --color-bad:#f0776d; --color-warn:#f2a44f;
+  --eis-accent:#7aa7f5; --eis-eu:#f0955a; --color-ok:#4cc38a; --color-bad:#f0776d; --color-warn:#f2a44f;
   --cds-text-secondary:#b0b5bb; --cds-surface-popover:#2f2f2d; --cds-border:#4a4a47; --cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);
   --cds-chart-grid:#363634; --cds-chart-axis:#7d828a; --cds-chart-muted:#6b7078; --cds-chart-reference:#8f949b;
 }}
@@ -30,6 +30,10 @@ body{padding:1.5rem 1rem 3rem;}
   .eis * { box-sizing: border-box; }
   .eis h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.15; margin: 0 0 var(--cds-gap-xs); text-wrap: balance; }
   .eis h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .eis-card > div > h2 { color: var(--eis-eu); padding-bottom: .4rem; border-bottom: 2px solid color-mix(in srgb, var(--eis-eu) 35%, transparent); }   /* main section headings: orange, the EU line colour of the trend graph */
+  .eis-subt { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); line-height: 1.3; }   /* same look as the Popis and Opatření headings */
+  /* row titles in capitals: graph title, Opatření, Popis, Kam lze cílit intervence */
+  .eis-subt, .eis-meas .mh .t, .eis-meas.hint .t, .eis-comment > .t, .eis-desc > summary { text-transform: uppercase; letter-spacing: .04em; }
   .eis-intro { display: flex; flex-direction: column; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-sm); font-size: .9rem; line-height: 1.55; color: var(--color-fg); }
   .eis p { margin: 0; }
   .eis-take { max-width: 72ch; line-height: 1.5; color: var(--cds-text-secondary); font-size: var(--cds-font-size-body); }
@@ -107,16 +111,37 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-comment li .neg { color: var(--color-bad); font-weight: var(--cds-font-weight-medium); }
   .eis-comment .fine { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); max-width: 80ch; line-height: 1.45; }
   .eis-comment[hidden] { display: none; }
-  .eis-desc .ds { display: flex; flex-direction: column; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-md); min-width: 0; }
-  .eis-desc .ds > .t { font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--color-fg); padding-bottom: .35rem; border-bottom: 2px solid var(--color-border-line); margin-bottom: .2rem; }
+  .eis-meas[hidden] { display: none; }
+  .eis-desc > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .7rem; margin: 0 -.7rem; border-radius: 6px; list-style: none; user-select: none; }   /* the whole row is the click target; negative margin keeps the text aligned with "Opatření" */
+  .eis-desc > summary::-webkit-details-marker { display: none; }
+  .eis-desc > summary .hint { display: none; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .8125rem; color: var(--color-fg-muted); }
+  .eis-desc:not([open]) > summary .hint { display: inline; }   /* "(klikni pro rozbalení)" only while collapsed */
+  .eis-desc > summary::after { content: ''; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.1rem) rotate(45deg); transition: transform .15s; }
+  .eis-desc[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .eis-desc + .eis-desc { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); }   /* rows below each other: Popis, Kam lze cílit intervence */
+  .eis-desc > summary:hover { background: color-mix(in srgb, var(--eis-accent) 9%, transparent); }
+  .eis-desc .ds { display: flex; flex-direction: column; gap: var(--cds-gap-sm); margin-top: 1.25rem; min-width: 0; }   /* the same space above every heading (Data, Simulace dat, Zpoždění prvních dopadů) */
+  .eis-desc .ds:first-of-type { margin-top: var(--cds-gap-md); }
+  .eis-desc .ds > .fields:last-child { margin-bottom: 0; }
+  .eis-desc .ds > .fields.warn { margin-top: .75rem; }   /* "Skoky v datech" below the table: 8 px gap + 12 px = the same 20 px as above "Simulace dat" */
+  .eis-desc .ds.sim { gap: 0; }   /* Simulace dat: the lines (Potřebná změna …, Jednotková změna …) directly under each other */
+  .eis-desc .ds.sim > .t { margin-bottom: .2rem; }   /* same small space under the heading as under the field labels (Skoky v datech, ...) */
+  .eis-desc .ds.sim ul { gap: 0; }
+  /* summary-score description: the same 8 px between all lines (items, lead-in sentences and groups) */
+  .eis-desc .ds.flow { margin-top: .5rem; gap: .5rem; }
+  .eis-desc .ds.flow:first-of-type { margin-top: var(--cds-gap-md); }
+  .eis-desc .ds.flow ol { gap: .5rem; }
+  .eis-desc ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: .4rem; }   /* numbered list (summary score description) */
+  .eis-desc .ds > .t { font-size: .875rem; font-weight: 700; line-height: 1.3; color: color-mix(in srgb, var(--eis-accent) 85%, var(--color-fg)); }   /* same look as the field labels (Kdo sbírá data, ...) */
   .eis-desc .sub { font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--color-fg); margin-top: .7rem; }
   .eis-desc .body, .eis-desc ul, .eis-desc .fine { max-width: none; }
   .eis-desc .body, .eis-desc li { font-size: .875rem; line-height: 1.5; color: var(--color-fg); }
   .eis-desc .body b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .eis-desc .body.fn { font-style: italic; }
   .eis-desc .fields { margin: 0 0 .5rem; display: grid; grid-template-columns: 1fr; gap: .7rem 1.6rem; }
   @media (min-width: 720px) { .eis-desc .fields { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } .eis-desc .fields .f.w2 { grid-column: span 2; } }
   .eis-desc .fields .f { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
-  .eis-desc .fields dt { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: color-mix(in srgb, var(--eis-accent) 85%, var(--color-fg)); }
+  .eis-desc .fields dt { font-size: .875rem; font-weight: 700; color: color-mix(in srgb, var(--eis-accent) 85%, var(--color-fg)); }
   .eis-desc .fields dd { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--color-fg); overflow-wrap: anywhere; white-space: pre-line; }
   .eis-desc .fields .f.title { grid-column: 1 / -1; }
   .eis-desc .fields .f.title dd { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
@@ -131,6 +156,7 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-desc .tw.card table { width: 100%; }
   .eis-desc .tw.card th, .eis-desc .tw.card td { padding: .5rem .85rem; border-bottom: 1px solid color-mix(in srgb, var(--fc) 14%, var(--color-border-line)); }
   .eis-desc .tw.card tbody tr:last-child td { border-bottom: 0; }
+  .eis-desc table.yr th:nth-child(-n+2), .eis-desc table.yr td:nth-child(-n+2) { box-sizing: border-box; width: 6rem; min-width: 6rem; max-width: 6rem; }   /* "Ročník EIS" and "Rok dat": always the same, small width */
   .eis-desc .tw.card th { background: color-mix(in srgb, var(--fc) 12%, var(--color-panel)); font-size: .78rem; font-weight: 700; line-height: 1.3; color: color-mix(in srgb, var(--fc) 75%, var(--color-fg)); vertical-align: bottom; }
   .eis-desc .tw.card tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--fc) 5%, transparent); }
   .eis-desc .tw.card tbody tr:last-child td { background: color-mix(in srgb, var(--fc) 13%, var(--color-panel)); font-weight: 700; }
@@ -142,7 +168,6 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-desc .cg.warn { --fc: var(--color-warn); }
   .eis-desc .cg.neutral { --fc: var(--color-fg-muted); border: 0; border-radius: 0; background: transparent; padding: .2rem 0 0; }
   .eis-desc .cg.neutral .sub { color: var(--color-fg); }
-  .eis-desc .cg.neutral .sub.next { margin-top: .6rem; padding-top: .8rem; border-top: 1px solid var(--color-border-line); }
   .eis-desc .cg.neutral li b { color: var(--color-fg); }
   .eis-desc li b { font-weight: 400; }
   .eis-desc .cg.ok { --fc: var(--color-ok); }
@@ -157,17 +182,18 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-meas { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); display: flex; flex-direction: column; gap: var(--cds-gap-md); --wgc: var(--color-fg-muted); }
   .eis-meas .mh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-md); }
   .eis-meas .mh .t { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
-  .eis-meas .chip { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--cds-font-size-caption); line-height: 1.3; color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: .15rem .6rem; }
-  .eis-meas .chip i { width: .6rem; height: .6rem; border-radius: 3px; flex: none; background: var(--wgc); }
+  /* working-group badge shown in the indicator picker, next to the selected indicator */
+  .eis-combo-badge { position: absolute; right: 2.4rem; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: .4rem; max-width: 45%; font-size: var(--cds-font-size-caption); line-height: 1.3; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: .15rem .6rem; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eis-combo-badge[hidden] { display: none; }
+  @media (max-width: 560px) { .eis-combo-badge { display: none; } }   /* too narrow: the badge would cover the indicator name */
+  .eis-combo-badge i { width: .6rem; height: .6rem; border-radius: 3px; flex: none; }
   .eis-meas .sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
-  .eis-meas .sl { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); letter-spacing: .02em; }
+  .eis-meas .sl { font-size: .875rem; font-weight: 700; color: color-mix(in srgb, var(--eis-accent) 85%, var(--color-fg)); }   /* same look as the field labels in Popis (Výpočet, Úprava výpočtu, ...) */
   .eis-meas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
   .eis-meas li { padding: .05rem 0; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-  .eis-meas .mt { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); line-height: 1.4; }
-  .eis-meas .mt.plain { font-weight: 400; line-height: 1.5; }
-  .eis-meas .md { font-size: .93rem; line-height: 1.5; color: var(--color-fg-muted); }
-  .eis-meas .mm { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.6; }
-  .eis-meas .mm b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-right: .3rem; }
+  /* text of the measures: same look as the text under the Popis labels (e.g. under "Úprava výpočtu") */
+  .eis-meas .mt, .eis-meas .mt.plain, .eis-meas .md { font-size: .875rem; font-weight: 400; line-height: 1.45; color: var(--color-fg); }
+  .eis-meas .md { color: var(--color-fg-muted); }   /* the extra text after the colon stays grey */
   .eis-meas .src { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.45; }
   .eis-meas.hint { flex-direction: row; align-items: baseline; gap: var(--cds-gap-sm); }
   .eis-meas.hint .t { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
@@ -192,9 +218,9 @@ body{padding:1.5rem 1rem 3rem;}
   .eis-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); min-width: 0; }
   @media (max-width: 720px) { .eis-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; } }
   .eis-nav > span { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin-right: var(--cds-gap-xs); }
-  .eis-nav a { font-size: var(--cds-font-size-caption); color: var(--color-fg); text-decoration: none; padding: .25rem .65rem; border: 1px solid var(--color-border-line); border-radius: 999px; white-space: nowrap; }
+  .eis-nav a { font-size: var(--cds-font-size-caption); color: var(--eis-eu); text-decoration: none; padding: .25rem .65rem; border: 1px solid var(--color-border-line); border-radius: 999px; white-space: nowrap; }
   .eis-nav a:hover { border-color: var(--color-fg); }
-  .eis-nav a[aria-current="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+  .eis-nav a[aria-current="true"] { background: color-mix(in srgb, var(--eis-eu) 14%, var(--color-panel)); color: var(--eis-eu); border-color: var(--eis-eu); }
   .eis-nav a:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   #card-line, #card-rank, #card-bars { scroll-margin-top: 7rem; }
   .eis-combo { position: relative; }
@@ -245,8 +271,8 @@ body{padding:1.5rem 1rem 3rem;}
   <nav class="eis-nav" id="eis-nav" aria-label="Sections of this page" data-cs-aria="Části stránky">
     <span data-cs="Přejít na">Jump to</span>
     <a href="#card-rank" data-cs="Pořadí mezi zeměmi EU">Rank among EU countries</a>
-    <a href="#card-line" data-cs="Trendy vůči EU">Trends vs EU</a>
     <a href="#card-bars" data-cs="Kumulativní změny a třídění indikátorů">Cumulative changes and classification of indicators</a>
+    <a href="#card-line" data-cs="Trendy, opatření a popis">Trends, measures and description</a>
   </nav>
     <div class="eis-ctl eis-lang" id="lang-ctl">
       <span class="l">Jazyk / Language</span>
@@ -265,24 +291,6 @@ body{padding:1.5rem 1rem 3rem;}
   </section>
 
 
-  <section class="eis-card" id="card-line">
-    <div>
-      <h2 id="h-line" data-cs="Trendy: Česko a průměr EU podle let">Trends: Czechia and the EU benchmark, year by year</h2>
-    </div>
-    <div class="eis-ctl eis-pick">
-      <label class="l" for="eis-ind" data-cs="Vyberte, co graf zobrazuje: souhrnné skóre nebo jeden z 32 ukazatelů">Choose what the chart shows: the summary score or one of the 32 indicators</label>
-      <div class="eis-combo">
-        <input id="eis-ind" type="text" role="combobox" aria-expanded="false" aria-controls="eis-ind-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type to search by code or name, for example 4.2.3 or patent" data-cs-ph="Hledejte podle kódu nebo názvu, např. 4.2.3 nebo patent">
-        <ul id="eis-ind-list" class="eis-combo-list" role="listbox" aria-label="Indicators" data-cs-aria="Ukazatele" hidden></ul>
-      </div>
-    </div>
-    <dl class="eis-info" id="ind-info" aria-live="polite"></dl>
-    <div class="eis-box" id="chart-line" data-source="trend"></div>
-    <div class="eis-meas" id="ind-measures" aria-live="polite"></div>
-    <div class="eis-comment" id="ind-comment"></div>
-  </section>
-
-
   <section class="eis-card" id="card-bars">
     <div>
       <h2 id="h-bars" data-cs="Kumulativní změny a třídění indikátorů">Cumulative changes and classification of indicators</h2>
@@ -293,7 +301,7 @@ body{padding:1.5rem 1rem 3rem;}
     <div class="eis-subrow">
       <div class="eis-scatterwrap">
         <div class="eis-subhelp" id="subset-help" aria-live="polite" hidden></div>
-        <div class="eis-scattert" id="h-scatter" data-cs="Benchmark SII ČR/EU 2026 a konvergence 2019-2026">Benchmark SII CZ/EU 2026 and convergence 2019-2026</div>
+        <div class="eis-scattert" id="h-scatter" data-cs="Poměr ČR/EU 2026 a konvergence 2019-2026">CZ/EU ratio 2026 and convergence 2019-2026</div>
         <div class="eis-scatterrow">
           <div class="eis-box" id="chart-scatter" data-source="contrib"></div>
           <div class="eis-wglegend" role="group" aria-labelledby="wg-legend-t">
@@ -304,6 +312,26 @@ body{padding:1.5rem 1rem 3rem;}
       </div>
     </div>
     <div class="eis-box tall" id="chart-bars" data-source="contrib"></div>
+  </section>
+
+
+  <section class="eis-card" id="card-line">
+    <div>
+      <h2 id="h-line" data-cs="Trendy, opatření a popis">Trends, measures and description</h2>
+    </div>
+    <div class="eis-ctl eis-pick">
+      <label class="l" for="eis-ind" data-cs="Vyberte, co graf zobrazuje: souhrnné skóre nebo jeden z 32 ukazatelů">Choose what the chart shows: the summary score or one of the 32 indicators</label>
+      <div class="eis-combo">
+        <input id="eis-ind" type="text" role="combobox" aria-expanded="false" aria-controls="eis-ind-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type to search by code or name, for example 4.2.3 or patent" data-cs-ph="Hledejte podle kódu nebo názvu, např. 4.2.3 nebo patent">
+        <span class="eis-combo-badge" id="ind-wg" hidden></span>
+        <ul id="eis-ind-list" class="eis-combo-list" role="listbox" aria-label="Indicators" data-cs-aria="Ukazatele" hidden></ul>
+      </div>
+    </div>
+    <dl class="eis-info" id="ind-info" aria-live="polite"></dl>
+    <div class="eis-subt" id="h-chart" data-cs="Trendy Česka a EU">Trends of Czechia and the EU</div>
+    <div class="eis-box" id="chart-line" data-source="trend"></div>
+    <div class="eis-meas" id="ind-measures" aria-live="polite"></div>
+    <div class="eis-comment" id="ind-comment"></div>
   </section>
 
 
@@ -323,7 +351,25 @@ body{padding:1.5rem 1rem 3rem;}
   var dark=function(){return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;};
   var L=['#3b6fd4','#e07b39','#2a9d8f','#9b59b6','#c9a227','#d6456b','#5d6d7e','#7fb069'];
   var D=['#6b9bf0','#f0955a','#4cc0b0','#bb86d6','#e0be4a','#ee6f90','#93a1b1','#9ccf86'];
-  function run(){cbs.forEach(function(f){try{f();}catch(e){console.error(e);}});}
+  /* Re-rendering empties and refills the chart boxes and can make the page shorter (for example when the Popis panel closes). With the Trends section
+     last on the page the browser then clamps the scroll position and the screen jumps up. So: keep the page at least as tall while rendering, put the
+     section that was at the top of the screen (or the indicator picker, when it is on screen) back where it was, and, only if the page really got shorter, leave just enough empty space below to keep the position. */
+  function run(){
+    var de=document.documentElement, ids=['card-rank','card-bars','card-line'], anchor=null, top=0, i, el;
+    for(i=0;i<ids.length;i++){ el=document.getElementById(ids[i]); if(el && el.getBoundingClientRect().top<=1) anchor=el; }
+    el=document.querySelector('.eis-pick'); i=el?el.getBoundingClientRect().top:-1;
+    if(i>=0 && i<window.innerHeight) anchor=el;   /* the indicator picker is on screen: keep it where it is */
+    if(anchor) top=anchor.getBoundingClientRect().top;
+    var y=window.pageYOffset||0;
+    de.style.minHeight=de.scrollHeight+'px';
+    try{cbs.forEach(function(f){try{f();}catch(e){console.error(e);}});}
+    finally{
+      var to=anchor ? y+(anchor.getBoundingClientRect().top-top) : y;
+      de.style.minHeight='';
+      if(de.scrollHeight<to+window.innerHeight) de.style.minHeight=(to+window.innerHeight)+'px';
+      window.scrollTo({left:0,top:to,behavior:'instant'});
+    }
+  }
   window.dash={
     get colors(){return dark()?D:L;},
     calc:function(id,o){calcs[id]=o;},
@@ -364,7 +410,6 @@ body{padding:1.5rem 1rem 3rem;}
   try { const sv = localStorage.getItem('eis_lang'); if (sv === 'en' || sv === 'cs') LANG = sv; } catch (e) { /* storage unavailable */ }
   const L = (en, cs) => (LANG === 'cs' ? cs : en);
   const dec = (s) => (LANG === 'cs' ? String(s).replace('.', ',') : String(s));
-  const plY = (n) => (n === 1 ? 'rok' : n >= 2 && n <= 4 ? 'roky' : 'let');
   if (dash.__localize) dash.__localize(LANG);
 
   /* ---------- calculations (shown to readers in Sources) ---------- */
@@ -763,8 +808,18 @@ body{padding:1.5rem 1rem 3rem;}
       if (on) { cInput().setAttribute('aria-activedescendant', li.id); if (scroll && li.scrollIntoView) li.scrollIntoView({ block: 'nearest' }); }
     });
   }
+  // working-group badge next to the selected indicator (not shown while the list is open or for the summary score)
+  function comboBadge() {
+    const b = $('#ind-wg'); if (!b) return;
+    const it = combo.items.find((i) => i.value === combo.value);
+    if (combo.open || !it || !it.gcode) { b.hidden = true; b.replaceChildren(); return; }
+    const sw = document.createElement('i'); wgSwatch(sw, it.gcode);
+    b.replaceChildren(sw, document.createTextNode(wgName(it.gcode)));
+    b.hidden = false;
+  }
   function comboOpen() {
     combo.open = true; combo.query = '';
+    comboBadge();
     cList().hidden = false; cInput().setAttribute('aria-expanded', 'true');
     comboRender();
     comboActive(Math.max(0, combo.shown.findIndex((it) => it.value === combo.value)), true);
@@ -773,6 +828,7 @@ body{padding:1.5rem 1rem 3rem;}
     combo.open = false;
     cList().hidden = true; cInput().setAttribute('aria-expanded', 'false'); cInput().removeAttribute('aria-activedescendant');
     cInput().value = labelOf(combo.value);
+    comboBadge();
   }
   function comboPick(v) {
     combo.value = v;
@@ -793,13 +849,14 @@ body{padding:1.5rem 1rem 3rem;}
     }
     combo.value = combo.items.some((it) => it.value === st.indicator) ? st.indicator : 'ALL';
     if (document.activeElement !== cInput()) cInput().value = labelOf(combo.value);
+    comboBadge();
   }
   (function () {
     const inp = cInput();
     inp.addEventListener('focus', () => { if (!combo.open) { comboOpen(); inp.select(); } });
     inp.addEventListener('click', () => { if (!combo.open) comboOpen(); });
     inp.addEventListener('input', () => {
-      combo.open = true; combo.query = inp.value;
+      combo.open = true; combo.query = inp.value; comboBadge();
       cList().hidden = false; inp.setAttribute('aria-expanded', 'true');
       comboRender(); comboActive(0, true);
     });
@@ -857,8 +914,10 @@ body{padding:1.5rem 1rem 3rem;}
     if (!box) return;
     box.replaceChildren();
     box.className = 'eis-meas';
-    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const code = st.indicator;
+    box.hidden = code === 'ALL';   // nothing about measures for the summary score
+    if (box.hidden) return;
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const rec = MEAS.ind[code];
     if (!rec) {
       box.classList.add('hint');
@@ -870,23 +929,14 @@ body{padding:1.5rem 1rem 3rem;}
             'K tomuto ukazateli nejsou v podkladech (EIS_Opatření) uvedena žádná opatření.')));
       return;
     }
-    box.style.setProperty('--wgc', wgColor(rec.wg));
     const head = mk('div', 'mh');
     head.append(mk('div', 't', L('Policy measures', 'Opatření')));
-    const chip = mk('span', 'chip'); chip.append(mk('i'), document.createTextNode(wgName(rec.wg)));
-    head.append(chip);
     box.append(head);
     const item = (m) => {
       const li = mk('li');
       const long = !m.d && m.t.length > 110;
       li.append(mk('div', 'mt' + (long ? ' plain' : ''), m.t));
       if (m.d) li.append(mk('div', 'md', m.d));
-      if (m.w || m.y) {
-        const mm = mk('div', 'mm');
-        if (m.w) { const s = mk('span'); s.append(mk('b', null, L('Lead', 'Gesce')), document.createTextNode(m.w)); mm.append(s); }
-        if (m.y) { const s = mk('span'); s.append(mk('b', null, L('Timing', 'Termín')), document.createTextNode(m.y)); mm.append(s); }
-        li.append(mm);
-      }
       return li;
     };
     const section = (label, ids, cls) => {
@@ -899,57 +949,15 @@ body{padding:1.5rem 1rem 3rem;}
       box.append(sec);
     };
     section(null, rec.main);
-    section(L('Implemented measures', 'Realizovaná opatření'), rec.real, 'done');
+    section(L('Implementation of measures', 'Implementace opatření'), rec.real, 'done');
   }
 
   /* ---------- indicator description, coverage and breaks ---------- */
   function drawInfo(st) {
+    // no description rows above the chart any more (neither for the indicators nor for the summary score)
     const dl = $('#ind-info');
     dl.replaceChildren();
-    const add = (term, content) => {
-      const dt = document.createElement('dt'); dt.textContent = term;
-      const dd = document.createElement('dd');
-      if (Array.isArray(content)) {
-        const ul = document.createElement('ul');
-        content.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
-        dd.append(ul);
-      } else dd.textContent = content;
-      dl.append(dt, dd);
-    };
-    const tr = dash.data('trend');
-    const mt = dash.data('indmeta');
-    if (tr.status !== 'ok' || mt.status !== 'ok') { dl.style.display = 'none'; return; }
-    dl.style.display = '';
-    const years = tr.data.filter((r) => r.code === 'ALL').map((r) => +r.year).sort((a, b) => a - b);
-    const y0 = years[0], y1 = years[years.length - 1];
-    const m = mt.data.find((r) => r.code === st.indicator);
-    if (!m) {
-      add(L('What it measures', 'Co ukazatel měří'), L('The Summary Innovation Index: the simple average of 32 indicator scores, each normalised between 0 and 1 across all countries and all years of the 2026 release.',
-        'Summary Innovation Index (SII): prostý průměr skóre 32 ukazatelů, z nichž každý je normalizován na škálu 0 až 1 napříč všemi zeměmi a všemi roky vydání 2026.'));
-      add(L('Years', 'Roky'), L('Every indicator is shown as a series for ' + y0 + '–' + y1 + '. For each indicator the EIS places the latest available reference year on ' + y1 + ' and earlier data years on earlier years, so the score for a year can reflect data from some years before. Choose an indicator above to see which years its data cover.',
-        'Každý ukazatel je zobrazen jako řada pro roky ' + y0 + '–' + y1 + '. U každého ukazatele EIS přiřazuje nejnovější dostupný referenční rok roku ' + y1 + ' a starší datové roky předchozím rokům, takže skóre za určitý rok může odrážet data z několika let dříve. Vyberte ukazatel výše a uvidíte, jaké roky jeho data pokrývají.'));
-      return;
-    }
-    add(L('What it measures', 'Co ukazatel měří'), m.measure);
-    add(L('Why it matters', 'Proč je důležitý'), m.meaning);
-    add(L('Data source', 'Zdroj dat'), m.source);
-    const span = m.to - m.from + 1;
-    const lag = y1 - m.latest;
-    const yearsLine = L(
-      (m.n + ' years used' + (m.n === span ? ', ' + m.from + '–' + m.to : ', between ' + m.from + ' and ' + m.to))
-      + ', shown as the scores for ' + y0 + '–' + y1 + '. The ' + y1 + ' score reflects '
-      + (lag === 0 ? y1 + ' data.' : m.latest + ' data (' + lag + (lag === 1 ? ' year' : ' years') + ' earlier).')
-      + ' The row labelled “Data” under the chart gives the data year behind each score; italics mean the value is filled in from another data year.',
-      'Použité datové roky: ' + m.n + (m.n === span ? ', ' + m.from + '–' + m.to : ', v rozmezí ' + m.from + ' až ' + m.to)
-      + '. Zobrazeno jako skóre za roky ' + y0 + '–' + y1 + '. Skóre za rok ' + y1 + ' odráží '
-      + (lag === 0 ? 'data za rok ' + y1 + '.' : 'data za rok ' + m.latest + ' (o ' + lag + ' ' + plY(lag) + ' starší).')
-      + ' Řádek „Data“ pod grafem uvádí datový rok za každým skóre; kurzíva znamená, že hodnota je doplněna z jiného datového roku.');
-    const carried = tr.data.filter((r) => r.code === m.code && r.carried).map((r) => +r.year).sort((a, b) => a - b);
-    const notes = [yearsLine].concat(m.notes);
-    if (carried.length) notes.push(L('Czechia and the EU score exactly the same as in the previous year in ' + carried.join(', ') + ' (hollow points in the chart): the value is carried over, either filled in by the EIS where no new data exist or because of a series break.',
-      'Česko i EU mají přesně stejné skóre jako v předchozím roce v letech ' + carried.join(', ') + ' (prázdné body v grafu): hodnota je převzata, buď ji EIS doplnil tam, kde nejsou nová data, nebo kvůli zlomu v řadě.'));
-    else notes.push(L('No year repeats the previous year’s value.', 'Žádný rok neopakuje hodnotu předchozího roku.'));
-    add(L('Years covered and data gaps', 'Pokryté roky a mezery v datech'), notes);
+    dl.style.display = 'none';
   }
 
   /* ---------- generated commentary: Czechia against the EU ---------- */
@@ -1050,22 +1058,22 @@ body{padding:1.5rem 1rem 3rem;}
      block = ['t', rows] table with header row | ['f', [[label, value, colspan], ...]] field card | ['sub', text] subheading | ['p', lead, text] paragraph | ['ul', [[lead, text], ...]] list).
      Built with /tmp/eis_work/desc/docx2desc.py; indicators without an entry keep the empty placeholder, the summary score shows nothing. */
   const DESC = {
-    '2.1.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje na VaV vládního sektoru a sektoru vysokých škol / HDP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Bez ohledu na zdroj financování (smluvní výzkum, zadaný podnikatelským sektorem se započítá).\n• ČSÚ pravděpodobně vydá pokyn pro evidenci systémové podpory ve vazbě na aktualizaci zákona o veřejné podpoře VaVaI.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(b).",1],["Kdo poskytuje datové vstupy","Všechny ústřední a místní orgány veřejné správy + AV ČR + vysoké školy + fakultní nemocnice.",1]]],["f",[["Skoky v datech","Od roku 2021, celkové výdaje se zvyšují, ale nedrží tempo se zvyšováním HDP (z toho 80% růstu jde na vrub inflace).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na VaV veřejného sektoru (mil. Kč)","HDP nominálně (mil. Kč)","Celkové výdaje / HDP"],["2019","2017","33 324","5 179 344","0,643"],["2020","2018","38 873","5 475 773","0,710"],["2021","2019","42 497","5 888 869","0,722"],["2022","2020","43 939","5 828 318","0,754"],["2023","2021","45 054","6 307 755","0,714"],["2024","2022","47 246","7 049 872","0,670"],["2025","2023","47 962","7 659 655","0,626"],["2026","2024","50 603","8 069 326","0,627"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024: je o cca 7,3 mld. Kč navíc."],["p","","Jednotková změna: +1 mld. Kč ročně na VaV ve vládním a VŠ sektoru → zhruba o 1/7 menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["p","","Indexovat institucionální podporu VaV alespoň tempem nominálního HDP."],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 2 roky: ročník 2026 odráží rok 2024."]]}],
-    '2.1.2': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Prostředky získané českými firmami z fondů rizikového kapitálu / HDP",1],["Úprava výpočtu","Průměr za tři roky.",1],["Poznámky","• Vázáno na typ aktéra (investora) - fondy soukromého a rizikového kapitálu v Evropě; počítá se tedy i růstový kapitál a investice zahraničních fondů do českých firem.\n• Vázáno na sídlo příjemce prostředků, nikoli na zemi investora.\n• Vstupní data nejsou plně veřejná.\n• Zařazení investice (venture/growth vs. buyout) určuje fond, který data hlásí. Buyouty se nepočítají.\n• Čitatel = celkové kapitálové investice minus buyouty, podle sídla portfoliové firmy (metodika, příloha A); počítá se tedy i růstový kapitál a investice zahraničních fondů do českých firem.\n• Ukazatel je nejvzdálenější od EU ze všech ukazatelů.",1]]],["f",[["Kdo sbírá data","Invest Europe / EDC, v Česku Česká asociace private equity a venture kapitálu (CVCA).",1],["Jak se sbírají data","Správci fondů („přispěvatelé dat“) vykazují získávání kapitálu, investice a odprodeje.",1],["Kdo poskytuje datové vstupy","1 750 firem private equity a venture kapitálu v Evropě.",1]]],["f",[["Skoky v datech","Jednotlivé velké transakce zvednou ukazatel na tři ročníky (např. Rohlik získal 290 mil. EUR v roce 2021 + 220 mil. EUR v roce 2022).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Odhadované (dopočtené) prostředky získané českými firmami z fondů rizikového kapitálu v průměru za 3 roky (mil. EUR)","HDP nominálně (mil. EUR)","Prostředky (tříletý průměr) / HDP"],["2019","2018","18,1","213 505","0,0085"],["2020","2019","65,6","229 407","0,0286"],["2021","2020","71,1","220 311","0,0323"],["2022","2021","321,4","246 012","0,1306"],["2023","2022","411,2","286 977","0,1433"],["2024","2023","457,2","319 099","0,1433"],["2025","2024","155,2","321 231","0,0483"],["2026","2025","58,7","347 259","0,0169"]]],["sub","Simulace dat"],["p","","Potřebná změna k odhadované úrovni EU v roce 2028: ročně po dobu tří let cca 500 mil. EUR."],["sub","Kam lze cílit intervence"],["ul",[["","Veřejný fond fondů a koinvestiční fondy (spolu s EIF), které pákují soukromý kapitál; cílit na rané a růstové fáze, ne na buyouty (ty se nepočítají)."],["","Daňové pobídky pro investory do start-upů a pro zaměstnanecké opce."],["","Odstranit bariéry pro institucionální investory (penzijní fondy) pro investice do fondů rizikového kapitálu."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění v rozsahu 1-3 roky: ročník 2026 odráží tříletý průměr 2025+2024+2023."]]}],
-    '2.1.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","(Daňové úlevy + výdaje na VaV financované vládou) / HDP",1],["Úprava výpočtu","Není",1],["Poznámky","Vázáno na podporu soukromého sektoru",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a)",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty\n(není to výběrové šetření)",1]]],["f",[["Skoky v datech","Přímá podpora tvoří zhruba 2/3 poklesu českého ukazatele v letech 2015–2022 (65 %); na divergenci vůči EU se podílí asi polovinou (51 %). Do roku 2020 vysvětluje divergenci hlavně daňový odpočet, od roku 2021 přímá podpora. V posledních třech měřených letech 2020-2022 se poměr snížil kvůli zvyšování HDP (z toho 80% růstu jde na vrub inflace), přestože se podpora zvýšila.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Přímá podpora podnikového VaV (mil. Kč)","Daňové pobídky – odpočet na VaV (mil. Kč)","Podpora celkem (mil. Kč)","HDP nominálně (mil. Kč)","Podpora celkem / HDP"],["2019","2015","3 658,1","2 530,2","6 188,3","4 651 813","0,1330"],["2020","2016","2 995,6","2 390,0","5 385,6","4 843 030","0,1112"],["2021","2017","3 991,4","2 519,4","6 510,8","5 179 344","0,1257"],["2022","2018","4 447,2","2 589,7","7 036,9","5 475 773","0,1285"],["2023","2019","4 683,5","2 736,6","7 420,1","5 888 869","0,1260"],["2024","2020","4 698,9","2 110,0","6 808,9","5 828 318","0,1168"],["2025","2021","4 537,5","2 442,7","6 980,2","6 307 755","0,1107"],["2026","2022","4 203,3","3 110,7","7 314,0","7 049 872","0,1037"]]],["sub","Simulace dat"],["ul",[["Potřebná změna k úrovni EU:","Potřebná změna k úrovni EU v roce 2022: je o cca 5,6 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně přímé nebo daňové podpory podnikového VaV → zhruba o 1/5 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["ul",[["","Zjednodušit a zatraktivnit odpočet na VaV (předběžná závazná posouzení, snazší uplatnění pro MSP, případně vyšší sazba); rozpočtově se projeví jako daňový výdaj."],["","Indexovat přímou podporu podnikového VaV (TA ČR, OP TAK) s nominálním HDP."],["","Zvýšení přímé podpory bude mít mírný pozitivní dopad i na indikátor 2.2.1 R&D expenditure in the business sector, kde tvoří vládní podpora VaV cca 5-10 % zdrojů na výdaje."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění až 5 let: ročník 2026 odráží rok 2022 + 1 rok (rozpočet)."]]}],
-    '2.2.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje na VaV podnikatelského sektoru / HDP",1],["Úprava výpočtu","Není.",1],["Poznámky","Bez ohledu na zdroj financování (smluvní výzkum, který se provádí mimo podnikatelský sektor, například v.v.i., se nepočítá).",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a).",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty (není to výběrové šetření).",1]]],["f",[["Skoky v datech","Žádné.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na VaV podnikatelského sektoru (mil. Kč)","HDP nominálně (mil. Kč)","Výdaje / HDP"],["2019","2017","56 810","5 179 344","1,097"],["2020","2018","63 654","5 475 773","1,162"],["2021","2019","68 808","5 888 869","1,168"],["2022","2020","69 113","5 828 318","1,186"],["2023","2021","76 555","6 307 755","1,214"],["2024","2022","85 597","7 049 872","1,214"],["2025","2023","90 403","7 659 655","1,180"],["2026","2024","95 039","8 069 326","1,178"]]],["sub","Simulace dat"],["ul",[["","Potřebná změna k úrovni EU v roce 2024: je o cca 25,1 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně podnikových výdajů na VaV → zhruba o 1/25 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["p","","Kontext:"],["ul",[["","Výdaje jsou koncentrované: dvě třetiny provádějí firmy pod zahraniční kontrolou (automotive, IT); rozhodnutí několika koncernů hýbe celým ukazatelem."],["","93 % výdajů financují podniky samy; vládní podpora (indikátor 2.1.3 Direct and indirect government support of business R&D) má omezenou páku."],["","Synergie s 2.1.3: daňový odpočet a granty na podnikový VaV zvedají oba ukazatele."],["","Investiční pobídky podmíněné VaV; lákání výzkumných center nadnárodních firem."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 2 roky: ročník 2026 odráží rok 2024."]]}],
-    '2.2.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje podnikového sektoru na: mzdové náklady VaV + neinvestiční náklady VaV + neinvestiční náklady na inovační činnosti (inovace kromě VaV) + pořízení kapitálového statku VaV + pořízení kapitálového statku (inovace kromě VaV) + nákup služeb VaV + nákup služeb (inovace kromě VaV) + náklady na IP + náklady na související činnosti (reklama, průzkum trhu) / počet všech zaměstnanců.",1],["Úprava výpočtu","Částky EUR se přepočítávají na standard kupní síly (SKS).",1],["Poznámky","• Vázáno na výdaje na inovace. Výsledky dotazníkového šetření budou citlivé na pochopení pojmů ze strany respondentů.\n• Přepočet EUR→SKS závisí na makroekonomickém prostředí, nikoli na výdajích na inovace.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými výdaji může významně ovlivnit data.",1]]],["f",[["Skoky v datech","• Skok v roce 2020 nezpůsobuje jmenovatel (počet zaměstnanců). Nárůst výdajů na inovace je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (3.1.1, 3.1.2, 3.2.1).\n• Přepočet EUR→SKS v rocích 2020-2022 je ovlivněn vysokou inflací v ČR oproti průměru EU a posilováním koruny.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na inovace (tis. EUR)","Zaměstnané osoby ve všech podnicích CIS","Výdaje na osobu (EUR)","Přepočet EUR→SKS*","Výdaje na osobu (SKS*)"],["2019","–","–","–","–","–","–"],["2020","2016","4 447 091","1 738 412","2 558","1,493","3 820"],["2021","–","–","–","–","–","–"],["2022","2018","5 884 088","1 897 998","3 100","1,406","4 358"],["2023","–","–","–","–","–","–"],["2024","2020","10 083 229","1 771 883","5 691","1,391","7 915"],["2025","–","–","–","–","–","–"],["2026","2022","8 157 823","1 855 857","4 396","1,216","5 343"]]],["p","","*SKS = Standard kupní síly"],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2022 je o cca 93,0 mld. Kč navíc."],["p","","Jednotková změna: +1 mld. Kč ročně inovačních výdajů podniků → zhruba o 1/93 (1 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["p","","Metodická intervence v šetření CIS."],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 4 až 5 let: ročník 2026 odráží rok 2022 + sběr dat v sudé roky."]]}],
-    '3.1.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP s alespoň jednou produktovou inovací / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","Vázáno na produktové inovace (nové nebo výrazně zlepšené výrobky). Výsledky dotazníkového šetření budou citlivé na pochopení tohoto pojmu ze strany respondentů.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými počty produktových inovací může významně ovlivnit data.",1]]],["f",[["Skoky v datech","Nárůst produktových inovací v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.2, 3.2.1). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP s produktovou inovací","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","5 794","22 974","25,2"],["2021","–","–","–","–"],["2022","2020","7 954","22 630","35,1"],["2023","–","–","–","–"],["2024","2022","5 728","22 479","25,5"],["2025","–","–","–","–"],["2026","2024","4 882","21 884","22,3"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024 je o cca 735 MSP s produktovou inovací navíc."],["p","","Jednotková změna: +100 MSP s produktovou inovací → zhruba o 1/7 (13,6 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Inovační vouchery a programy pro MSP zaměřené na nové výrobky a služby."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}],
-    '3.1.2': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP s alespoň jednou procesní inovací / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Vázáno na procesní inovace (zavedení nových nebo zlepšených činností – procesy, metody, způsoby řízení).\n• Výsledky dotazníkového šetření budou citlivé na pochopení tohoto pojmu ze strany respondentů.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými počty procesních inovací může významně ovlivnit data.",1]]],["f",[["Skoky v datech","Nárůst procesních inovací v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.1, 3.2.1). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP s procesní inovací","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","8 936","22 974","38,9"],["2021","–","–","–","–"],["2022","2020","11 821","22 630","52,2"],["2023","–","–","–","–"],["2024","2022","8 714","22 479","38,8"],["2025","–","–","–","–"],["2026","2024","7 929","21 884","36,2"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024 je o cca 1 503 MSP s procesní inovací navíc."],["p","","Jednotková změna: +100 MSP s procesní inovací → zhruba o 1/15 (6,6 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Digitalizační programy pro MSP (dotace na ERP, automatizace, e-komerce, kyberbezpečnost), které se přímo počítají jako procesní inovace."],["","Podpora Evropských center pro digitální inovace (EDIH) v ČR jako kontaktních míst a zprostředkovatelů podpory pro MSP."],["","Inovační vouchery a programy pro MSP zaměřené na nové výrobky a služby."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}],
-    '3.2.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP spolupracujících s jinými firmami na VaV a na dalších inovačních činnostech kromě VaV / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Může i nemusí být založeno na právních smlouvách o inovacích s jinými podniky nebo institucemi.\n• Výsledky dotazníkového šetření mohou být citlivé na pochopení pojmu „spolupráce“ (v dotazníku: aktivní zapojení do činnosti podniku).\n• Chyba v názvu: jedná se o všechny MSP, nikoli jen inovativní MSP. Nejde obecně o spolupráci, ale o spolupráci týkající se inovačních činností a VaV.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokou mírou spolupráce může významně ovlivnit data.",1]]],["f",[["Skoky v datech","• Nárůst spolupracujících MSP v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.1, 3.1.2). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP spolupracující na inovacích","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","2 697","22 974","11,7"],["2021","–","–","–","–"],["2022","2020","3 286","22 630","14,5"],["2023","–","–","–","–"],["2024","2022","3 003","22 479","13,4"],["2025","–","–","–","–"],["2026","2024","3 357","21 884","15,3"]]],["sub","Simulace dat"],["p","","ČR je na úrovni EU nebo nad ní; dorovnání není potřeba."],["p","","Jednotková změna: +100 MSP spolupracujících na inovacích → zhruba o 1/6 (16,7 %) větší náskok vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Cílit vouchery na spolupráci MSP s výzkumnými organizacemi (dopad i na 3.1.1 a 2.2.3)."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění prvních dopadů"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}]
+    'ALL': [{"h":"","b":[["p","","Pro každý z 32 indikátorů provede EIS následující kroky v tomto pořadí:"],["ol",[["","Vybere se poslední rok, pro který má data alespoň 75 % zemí. Například pro výdaje na VaV ve veřejném sektoru je to rok 2022 (Česko může mít data dostupná i za novější roky, 2023–2026). Čtyřletý posun (2026 − 2022) mezi vstupními daty a hodnotou EIS se uplatní na všechny roční hodnoty. Země, které po uplatnění tohoto posunu nemají data za některé roky (2022, 2021, 2020, …), mají imputované hodnoty z dřívějších let."],["","Surová hodnota vstupních dat za každý rok se přeškáluje do rozsahu 0–1 podle vzorce: přeškálované skóre = (hodnota − minimum) / (maximum − minimum), kde minimum a maximum surových hodnot daného indikátoru se určují přes všechny země a všech 8 let sledovaného okna, bez odlehlých hodnot (vzdálených od průměru o více než 2 směrodatné odchylky). Každý indikátor má tedy vlastní škálu. Benchmark EU se přeškáluje stejným způsobem jako hodnoty jednotlivých zemí."]]]]},{"h":"","b":[["ol",[["","Poté se přeškálovaná skóre všech indikátorů zpracují společně a agregují do jediné hodnoty (Summary Innovation Index, SII) jako nevážený průměr 32 přeškálovaných skóre."]],3]]},{"h":"","b":[["p","","Každý jednotlivý indikátor pro větší přehlednost časových změn projde touto transformací:"],["ol",[["","Tento dashboard využívá jednu z normalizací dostupných v EIS. Jedná se o vztažení hodnot každého roku k výchozí hodnotě benchmarku EU v roce 2019. Takto se spočítají hodnoty pro EU i ČR. Dovoluje to sledovat dynamiku vývoje ČR a EU pomocí stejného základu (výchozího bodu)."],["","Nakonec se časové řady každého indikátoru shrnou do dvou hodnot: (a) Poměr ČR/EU v roce 2026, který popisuje aktuální stav; (b) Konvergence 2019-2026, která ukazuje změnu mezery mezi počáteční hodnotou z roku 2019 a poslední hodnotou z roku 2026."]],4]]}],
+    '2.1.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje na VaV vládního sektoru a sektoru vysokých škol / HDP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Bez ohledu na zdroj financování (smluvní výzkum, zadaný podnikatelským sektorem se započítá).\n• ČSÚ pravděpodobně vydá pokyn pro evidenci systémové podpory ve vazbě na aktualizaci zákona o veřejné podpoře VaVaI.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(b).",1],["Kdo poskytuje datové vstupy","Všechny ústřední a místní orgány veřejné správy + AV ČR + vysoké školy + fakultní nemocnice.",1]]],["f",[["Skoky v datech","Od roku 2021, celkové výdaje se zvyšují, ale nedrží tempo se zvyšováním HDP (z toho 80% růstu jde na vrub inflace).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na VaV veřejného sektoru (mil. Kč)","HDP nominálně (mil. Kč)","Celkové výdaje / HDP"],["2019","2017","33 324","5 179 344","0,643"],["2020","2018","38 873","5 475 773","0,710"],["2021","2019","42 497","5 888 869","0,722"],["2022","2020","43 939","5 828 318","0,754"],["2023","2021","45 054","6 307 755","0,714"],["2024","2022","47 246","7 049 872","0,670"],["2025","2023","47 962","7 659 655","0,626"],["2026","2024","50 603","8 069 326","0,627"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024: je o cca 7,3 mld. Kč navíc."],["p","","Jednotková změna: +1 mld. Kč ročně na VaV ve vládním a VŠ sektoru → zhruba o 1/7 menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["p","","Indexovat institucionální podporu VaV alespoň tempem nominálního HDP."],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 2 roky: ročník 2026 odráží rok 2024."]]}],
+    '2.1.2': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Prostředky získané českými firmami z fondů rizikového kapitálu / HDP",1],["Úprava výpočtu","Průměr za tři roky.",1],["Poznámky","• Vázáno na typ aktéra (investora) - fondy soukromého a rizikového kapitálu v Evropě; počítá se tedy i růstový kapitál a investice zahraničních fondů do českých firem.\n• Vázáno na sídlo příjemce prostředků, nikoli na zemi investora.\n• Vstupní data nejsou plně veřejná.\n• Zařazení investice (venture/growth vs. buyout) určuje fond, který data hlásí. Buyouty se nepočítají.\n• Čitatel = celkové kapitálové investice minus buyouty, podle sídla portfoliové firmy (metodika, příloha A); počítá se tedy i růstový kapitál a investice zahraničních fondů do českých firem.\n• Ukazatel je nejvzdálenější od EU ze všech ukazatelů.",1]]],["f",[["Kdo sbírá data","Invest Europe / EDC, v Česku Česká asociace private equity a venture kapitálu (CVCA).",1],["Jak se sbírají data","Správci fondů („přispěvatelé dat“) vykazují získávání kapitálu, investice a odprodeje.",1],["Kdo poskytuje datové vstupy","1 750 firem private equity a venture kapitálu v Evropě.",1]]],["f",[["Skoky v datech","Jednotlivé velké transakce zvednou ukazatel na tři ročníky (např. Rohlik získal 290 mil. EUR v roce 2021 + 220 mil. EUR v roce 2022).",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Odhadované (dopočtené) prostředky získané českými firmami z fondů rizikového kapitálu v průměru za 3 roky (mil. EUR)","HDP nominálně (mil. EUR)","Prostředky (tříletý průměr) / HDP"],["2019","2018","18,1","213 505","0,0085"],["2020","2019","65,6","229 407","0,0286"],["2021","2020","71,1","220 311","0,0323"],["2022","2021","321,4","246 012","0,1306"],["2023","2022","411,2","286 977","0,1433"],["2024","2023","457,2","319 099","0,1433"],["2025","2024","155,2","321 231","0,0483"],["2026","2025","58,7","347 259","0,0169"]]],["sub","Simulace dat"],["p","","Potřebná změna k odhadované úrovni EU v roce 2028: ročně po dobu tří let cca 500 mil. EUR."],["sub","Kam lze cílit intervence"],["ul",[["","Veřejný fond fondů a koinvestiční fondy (spolu s EIF), které pákují soukromý kapitál; cílit na rané a růstové fáze, ne na buyouty (ty se nepočítají)."],["","Daňové pobídky pro investory do start-upů a pro zaměstnanecké opce."],["","Odstranit bariéry pro institucionální investory (penzijní fondy) pro investice do fondů rizikového kapitálu."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění v rozsahu 1-3 roky: ročník 2026 odráží tříletý průměr 2025+2024+2023."]]}],
+    '2.1.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","(Daňové úlevy + výdaje na VaV financované vládou) / HDP",1],["Úprava výpočtu","Není",1],["Poznámky","Vázáno na podporu soukromého sektoru",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a)",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty\n(není to výběrové šetření)",1]]],["f",[["Skoky v datech","Přímá podpora tvoří zhruba 2/3 poklesu českého ukazatele v letech 2015–2022 (65 %); na divergenci vůči EU se podílí asi polovinou (51 %). Do roku 2020 vysvětluje divergenci hlavně daňový odpočet, od roku 2021 přímá podpora. V posledních třech měřených letech 2020-2022 se poměr snížil kvůli zvyšování HDP (z toho 80% růstu jde na vrub inflace), přestože se podpora zvýšila.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Přímá podpora podnikového VaV (mil. Kč)","Daňové pobídky – odpočet na VaV (mil. Kč)","Podpora celkem (mil. Kč)","HDP nominálně (mil. Kč)","Podpora celkem / HDP"],["2019","2015","3 658,1","2 530,2","6 188,3","4 651 813","0,1330"],["2020","2016","2 995,6","2 390,0","5 385,6","4 843 030","0,1112"],["2021","2017","3 991,4","2 519,4","6 510,8","5 179 344","0,1257"],["2022","2018","4 447,2","2 589,7","7 036,9","5 475 773","0,1285"],["2023","2019","4 683,5","2 736,6","7 420,1","5 888 869","0,1260"],["2024","2020","4 698,9","2 110,0","6 808,9","5 828 318","0,1168"],["2025","2021","4 537,5","2 442,7","6 980,2","6 307 755","0,1107"],["2026","2022","4 203,3","3 110,7","7 314,0","7 049 872","0,1037"]]],["sub","Simulace dat"],["ul",[["","Potřebná změna k úrovni EU v roce 2022: je o cca 5,6 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně přímé nebo daňové podpory podnikového VaV → zhruba o 1/5 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["ul",[["","Zjednodušit a zatraktivnit odpočet na VaV (předběžná závazná posouzení, snazší uplatnění pro MSP, případně vyšší sazba); rozpočtově se projeví jako daňový výdaj."],["","Indexovat přímou podporu podnikového VaV (TA ČR, OP TAK) s nominálním HDP."],["","Zvýšení přímé podpory bude mít mírný pozitivní dopad i na indikátor 2.2.1 R&D expenditure in the business sector, kde tvoří vládní podpora VaV cca 5-10 % zdrojů na výdaje."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění až 5 let: ročník 2026 odráží rok 2022 + 1 rok (rozpočet)."]]}],
+    '2.2.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje na VaV podnikatelského sektoru / HDP",1],["Úprava výpočtu","Není.",1],["Poznámky","Bez ohledu na zdroj financování (smluvní výzkum, který se provádí mimo podnikatelský sektor, například v.v.i., se nepočítá).",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Čitatel = Roční výkaz o výzkumu a vývoji ČSÚ, formulář 5-01(a).",1],["Kdo poskytuje datové vstupy","Všechny právní subjekty (není to výběrové šetření).",1]]],["f",[["Skoky v datech","Žádné.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na VaV podnikatelského sektoru (mil. Kč)","HDP nominálně (mil. Kč)","Výdaje / HDP"],["2019","2017","56 810","5 179 344","1,097"],["2020","2018","63 654","5 475 773","1,162"],["2021","2019","68 808","5 888 869","1,168"],["2022","2020","69 113","5 828 318","1,186"],["2023","2021","76 555","6 307 755","1,214"],["2024","2022","85 597","7 049 872","1,214"],["2025","2023","90 403","7 659 655","1,180"],["2026","2024","95 039","8 069 326","1,178"]]],["sub","Simulace dat"],["ul",[["","Potřebná změna k úrovni EU v roce 2024: je o cca 25,1 mld. Kč navíc."],["Jednotková změna:","+1 mld. Kč ročně podnikových výdajů na VaV → zhruba o 1/25 menší rozdíl vůči EU."]]],["sub","Kam lze cílit intervence"],["p","","Kontext:"],["ul",[["","Výdaje jsou koncentrované: dvě třetiny provádějí firmy pod zahraniční kontrolou (automotive, IT); rozhodnutí několika koncernů hýbe celým ukazatelem."],["","93 % výdajů financují podniky samy; vládní podpora (indikátor 2.1.3 Direct and indirect government support of business R&D) má omezenou páku."],["","Synergie s 2.1.3: daňový odpočet a granty na podnikový VaV zvedají oba ukazatele."],["","Investiční pobídky podmíněné VaV; lákání výzkumných center nadnárodních firem."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 2 roky: ročník 2026 odráží rok 2024."]]}],
+    '2.2.3': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Výdaje podnikového sektoru na: mzdové náklady VaV + neinvestiční náklady VaV + neinvestiční náklady na inovační činnosti (inovace kromě VaV) + pořízení kapitálového statku VaV + pořízení kapitálového statku (inovace kromě VaV) + nákup služeb VaV + nákup služeb (inovace kromě VaV) + náklady na IP + náklady na související činnosti (reklama, průzkum trhu) / počet všech zaměstnanců.",1],["Úprava výpočtu","Částky EUR se přepočítávají na standard kupní síly (SKS).",1],["Poznámky","• Vázáno na výdaje na inovace. Výsledky dotazníkového šetření budou citlivé na pochopení pojmů ze strany respondentů.\n• Přepočet EUR→SKS závisí na makroekonomickém prostředí, nikoli na výdajích na inovace.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými výdaji může významně ovlivnit data.",1]]],["f",[["Skoky v datech","• Skok v roce 2020 nezpůsobuje jmenovatel (počet zaměstnanců). Nárůst výdajů na inovace je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (3.1.1, 3.1.2, 3.2.1).\n• Přepočet EUR→SKS v rocích 2020-2022 je ovlivněn vysokou inflací v ČR oproti průměru EU a posilováním koruny.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","Výdaje na inovace (tis. EUR)","Zaměstnané osoby ve všech podnicích CIS","Výdaje na osobu (EUR)","Přepočet EUR→SKS*","Výdaje na osobu (SKS*)"],["2019","–","–","–","–","–","–"],["2020","2016","4 447 091","1 738 412","2 558","1,493","3 820"],["2021","–","–","–","–","–","–"],["2022","2018","5 884 088","1 897 998","3 100","1,406","4 358"],["2023","–","–","–","–","–","–"],["2024","2020","10 083 229","1 771 883","5 691","1,391","7 915"],["2025","–","–","–","–","–","–"],["2026","2022","8 157 823","1 855 857","4 396","1,216","5 343"]]],["p","","*SKS = Standard kupní síly"],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2022 je o cca 93,0 mld. Kč navíc."],["p","","Jednotková změna: +1 mld. Kč ročně inovačních výdajů podniků → zhruba o 1/93 (1 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["p","","Metodická intervence v šetření CIS."],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 4 až 5 let: ročník 2026 odráží rok 2022 + sběr dat v sudé roky."]]}],
+    '3.1.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP s alespoň jednou produktovou inovací / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","Vázáno na produktové inovace (nové nebo výrazně zlepšené výrobky). Výsledky dotazníkového šetření budou citlivé na pochopení tohoto pojmu ze strany respondentů.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými počty produktových inovací může významně ovlivnit data.",1]]],["f",[["Skoky v datech","Nárůst produktových inovací v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.2, 3.2.1). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP s produktovou inovací","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","5 794","22 974","25,2"],["2021","–","–","–","–"],["2022","2020","7 954","22 630","35,1"],["2023","–","–","–","–"],["2024","2022","5 728","22 479","25,5"],["2025","–","–","–","–"],["2026","2024","4 882","21 884","22,3"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024 je o cca 735 MSP s produktovou inovací navíc."],["p","","Jednotková změna: +100 MSP s produktovou inovací → zhruba o 1/7 (13,6 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Inovační vouchery a programy pro MSP zaměřené na nové výrobky a služby."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}],
+    '3.1.2': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP s alespoň jednou procesní inovací / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Vázáno na procesní inovace (zavedení nových nebo zlepšených činností – procesy, metody, způsoby řízení).\n• Výsledky dotazníkového šetření budou citlivé na pochopení tohoto pojmu ze strany respondentů.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokými počty procesních inovací může významně ovlivnit data.",1]]],["f",[["Skoky v datech","Nárůst procesních inovací v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.1, 3.2.1). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP s procesní inovací","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","8 936","22 974","38,9"],["2021","–","–","–","–"],["2022","2020","11 821","22 630","52,2"],["2023","–","–","–","–"],["2024","2022","8 714","22 479","38,8"],["2025","–","–","–","–"],["2026","2024","7 929","21 884","36,2"]]],["sub","Simulace dat"],["p","","Potřebná změna k úrovni EU v roce 2024 je o cca 1 503 MSP s procesní inovací navíc."],["p","","Jednotková změna: +100 MSP s procesní inovací → zhruba o 1/15 (6,6 %) menší rozdíl vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Digitalizační programy pro MSP (dotace na ERP, automatizace, e-komerce, kyberbezpečnost), které se přímo počítají jako procesní inovace."],["","Podpora Evropských center pro digitální inovace (EDIH) v ČR jako kontaktních míst a zprostředkovatelů podpory pro MSP."],["","Inovační vouchery a programy pro MSP zaměřené na nové výrobky a služby."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}],
+    '3.2.1': [{"h":"Základní popis vstupních dat","b":[["f",[["Výpočet","Počet MSP spolupracujících s jinými firmami na VaV a na dalších inovačních činnostech kromě VaV / všechna MSP",1],["Úprava výpočtu","Není.",1],["Poznámky","• Může i nemusí být založeno na právních smlouvách o inovacích s jinými podniky nebo institucemi.\n• Výsledky dotazníkového šetření mohou být citlivé na pochopení pojmu „spolupráce“ (v dotazníku: aktivní zapojení do činnosti podniku).\n• Chyba v názvu: jedná se o všechny MSP, nikoli jen inovativní MSP. Nejde obecně o spolupráci, ale o spolupráci týkající se inovačních činností a VaV.",1]]],["f",[["Kdo sbírá data","ČSÚ",1],["Jak se sbírají data","Šetření o inovacích v podnicích (CIS) Eurostatu jednou za dva roky.",1],["Kdo poskytuje datové vstupy","• Stratifikovaný výběr firem s 10–249 zaměstnanci. Návratnost dotazníku je cca 92 %.\n• Několik podniků s neobvykle vysokou mírou spolupráce může významně ovlivnit data.",1]]],["f",[["Skoky v datech","• Nárůst spolupracujících MSP v roce 2020 je pravděpodobně neznámým artefaktem při sběru dat. Stejný skok v datech je u všech ukazatelů, které vycházejí z identického dotazníku (2.2.3, 3.1.1, 3.1.2). Skok v datech v roce 2024 bude mít pravděpodobně obdobnou příčinu.",1]]]]},{"h":"Data","b":[["t",[["Ročník EIS","Rok dat","MSP spolupracující na inovacích","MSP celkem","% MSP"],["2019","–","–","–","–"],["2020","2018","2 697","22 974","11,7"],["2021","–","–","–","–"],["2022","2020","3 286","22 630","14,5"],["2023","–","–","–","–"],["2024","2022","3 003","22 479","13,4"],["2025","–","–","–","–"],["2026","2024","3 357","21 884","15,3"]]],["sub","Simulace dat"],["p","","ČR je na úrovni EU nebo nad ní; dorovnání není potřeba."],["p","","Jednotková změna: +100 MSP spolupracujících na inovacích → zhruba o 1/6 (16,7 %) větší náskok vůči EU."],["sub","Kam lze cílit intervence"],["ul",[["","Cílit vouchery na spolupráci MSP s výzkumnými organizacemi (dopad i na 3.1.1 a 2.2.3)."],["","Metodická intervence v šetření CIS."]]],["sub","Zpoždění dopadu vstupních dat na výpočet EIS"],["p","","Zpoždění 2 až 3 roky: ročník 2026 odráží rok 2024 + sběr dat v sudé roky."]]}]
   };
-  let descOpen = false, descCode = null;
+  let descOpen = false, intvOpen = false, descCode = null;
   function drawComment(code) {
     const box = $('#ind-comment');
     box.replaceChildren();
-    if (code !== descCode) { descCode = code; descOpen = false; }   // collapsed again whenever the indicator changes
-    box.hidden = code === 'ALL';
-    if (box.hidden) return;
+    if (code !== descCode) { descCode = code; descOpen = code === 'ALL'; intvOpen = false; }   // collapsed again whenever the indicator changes; the method description of the summary score starts expanded
+    box.hidden = false;
     const secs = DESC[code];
     if (!secs) {
       const h = document.createElement('div'); h.className = 't'; h.textContent = L('Description:', 'Popis:');
@@ -1077,12 +1085,33 @@ body{padding:1.5rem 1rem 3rem;}
     const lead = (parent, ld, txt) => { if (ld) { parent.append(el('b', null, ld), document.createTextNode(' ')); } parent.append(document.createTextNode(txt)); };
     const det = el('details', 'eis-desc');
     det.open = descOpen;
-    det.append(el('summary', null, L('Description', 'Popis')));
+    // row title; while the row is collapsed a short hint is shown next to it
+    const mkSum = (title) => { const sm = el('summary'), lb = el('span'); lb.append(document.createTextNode(title), el('span', 'hint', ' ' + L('(click to expand)', '(klikni pro rozbalení)'))); sm.append(lb); return sm; };
+    det.append(mkSum(code === 'ALL' ? L('Description of the method', 'Popis metody') : L('Description', 'Popis')));
+    // "Kam lze cílit intervence" is an expandable row of its own, below Popis
+    const det2 = el('details', 'eis-desc');
+    det2.open = intvOpen;
+    det2.append(mkSum(L('Where to target interventions', 'Kam lze cílit intervence')));
+    if (LANG !== 'cs') det2.append(el('p', 'fine', 'The description is available in Czech only.'));
     if (LANG !== 'cs') det.append(el('p', 'fine', 'The description is available in Czech only.'));
+    // simulation, interventions and delay are sections of their own (same level as "Základní popis vstupních dat" and "Data")
+    const flat = [];
     secs.forEach((s) => {
-      const sec = el('div', 'ds');
-      let nCards = 0, grp = null, shared = null;
-      sec.append(el('div', 't', s.h));
+      let cur = { h: s.h, b: [] }; flat.push(cur);
+      s.b.forEach((b) => {
+        if (b[0] === 'sub' && /simulac|cílit|interven|doporuč|zpoždění/i.test(b[1])) { cur = { h: b[1], b: [] }; flat.push(cur); }
+        else cur.b.push(b);
+      });
+    });
+    // "Skoky v datech" goes below the Data table
+    const jumps = [];
+    flat.forEach((s) => { s.b = s.b.filter((b) => { if (b[0] === 'f' && b[1].every((x) => /^skoky/i.test(x[0]))) { jumps.push(b); return false; } return true; }); });
+    if (jumps.length) (flat.find((s) => s.h === 'Data') || flat[0]).b.push(...jumps);
+    flat.forEach((s) => {
+      const sec = el('div', 'ds' + (/simulac|zpoždění/i.test(s.h) ? ' sim' : '') + (code === 'ALL' ? ' flow' : ''));
+      let nCards = 0, grp = null;
+      const intv = /cílit/i.test(s.h);
+      if (s.h && !/^Základní popis/.test(s.h) && !intv) sec.append(el('div', 't', s.h));   // no heading for "Základní popis vstupních dat"; the interventions section is headed by its own row
       s.b.forEach((b) => {
         if (b[0] === 'f') {
           grp = null;
@@ -1116,6 +1145,7 @@ body{padding:1.5rem 1rem 3rem;}
           grp = null;
           const wrap = el('div', 'tw card'), tb = el('table');
           if (numCol.some(Boolean)) tb.className = 'num';
+          if (b[1][0][0] === 'Ročník EIS' && b[1][0][1] === 'Rok dat') tb.classList.add('yr');   // first two columns: same small width
           const thead = el('thead'), tbody = el('tbody');
           const keyCol = !numCol.some(Boolean) ? -1 : b[1][0].indexOf('Normalizace') >= 0 ? b[1][0].indexOf('Normalizace') : b[1][0].length - 1;   // emphasised value column
           b[1].forEach((row, i) => {
@@ -1131,12 +1161,7 @@ body{padding:1.5rem 1rem 3rem;}
           wrap.append(tb); sec.append(wrap);
         } else if (b[0] === 'sub') {
           if (grp && !grp.body) grp.append(el('div', 'sub2', b[1]));   // heading directly under a heading: second level inside the same card
-          else if (/simulac|cílit|interven|doporuč|zpoždění/i.test(b[1])) {
-            // simulation, interventions and delay: one shared neutral box, headings separated by a line
-            if (!shared) { shared = el('div', 'cg neutral'); sec.append(shared); }
-            shared.append(el('div', 'sub' + (shared.children.length ? ' next' : ''), b[1]));
-            shared.body = false; grp = shared;
-          } else {
+          else {
             grp = el('div', 'cg ' + (/pozor|riziko|upozorn/i.test(b[1]) ? 'warn' : 'neutral'));
             grp.body = false;
             grp.append(el('div', 'sub', b[1]));
@@ -1145,18 +1170,21 @@ body{padding:1.5rem 1rem 3rem;}
         } else if (b[0] === 'p') {
           if (grp) { const p = el('p', 'body'); lead(p, b[1], b[2]); grp.append(p); grp.body = true; }
           else if (b[1]) { const co = el('div', 'callout'); co.append(el('div', 'cl', b[1].replace(/:$/, '')), el('p', 'body', b[2])); sec.append(co); }
-          else sec.append(el('p', 'body', b[2]));
-        } else if (b[0] === 'ul') {
-          const ul = el('ul');
+          else sec.append(el('p', 'body' + (/^\*/.test(b[2]) ? ' fn' : ''), b[2]));   // "*" footnote below a table: italic
+        } else if (b[0] === 'ul' || b[0] === 'ol') {
+          const ul = el(b[0]);
+          if (b[0] === 'ol' && b[2]) ul.start = b[2];   // numbering continues (3., 4., 5.)
           b[1].forEach((it) => { const li = el('li'); lead(li, it[0], it[1]); ul.append(li); });
           (grp || sec).append(ul);
           if (grp) grp.body = true;
         }
       });
-      det.append(sec);
+      (intv ? det2 : det).append(sec);
     });
     det.addEventListener('toggle', () => { descOpen = det.open; });
+    det2.addEventListener('toggle', () => { intvOpen = det2.open; });
     box.append(det);
+    if (det2.querySelector('.ds')) box.append(det2);
   }
 
   /* ---------- chart 1: lines ---------- */
@@ -1167,9 +1195,6 @@ body{padding:1.5rem 1rem 3rem;}
     let tr = dash.data('trend').data.filter((r) => r.code === st.indicator);
     if (!tr.length) tr = dash.data('trend').data.filter((r) => r.code === 'ALL');
     const one = tr[0];
-    $('#h-line').textContent = one.code === 'ALL'
-      ? L('Trends: Czechia and the EU benchmark, year by year', 'Trendy: Česko a průměr EU podle let')
-      : L('Trends in ' + one.code + ' ' + one.name + ': Czechia and the EU, year by year', 'Trendy v ukazateli ' + one.code + ' ' + one.name + ': Česko a EU podle let');
     const rows = tr.map((r) => ({ year: +r.year, idx: +r.cz_idx, eu: +r.eu_idx, rel: +r.cz_rel, czn: r.cz_norm, eun: r.eu_norm, carried: !!r.carried })).sort((a, b) => a.year - b.year);
     drawComment(one.code);
     const imeta = dash.data('indmeta');
@@ -1267,7 +1292,7 @@ body{padding:1.5rem 1rem 3rem;}
       const hit = svg.append('rect').attr('x', Math.max(ml - step / 2, x(r.year) - step / 2)).attr('y', mt).attr('width', step).attr('height', H - mb - mt).style('fill', 'transparent').style('cursor', 'pointer');
       hit.on('mouseenter mousemove', () => {
         rule.attr('x1', x(r.year)).attr('x2', x(r.year)).style('display', null);
-        const lines = [{ label: L('Benchmark SII CZ/EU = ', 'Benchmark SII ČR/EU = ') + f1(r.rel) + (LANG === 'cs' ? ' %' : '%'), value: '' }];
+        const lines = [{ label: L('CZ/EU ratio ' + r.year + ' = ', 'Poměr ČR/EU ' + r.year + ' = ') + f1(r.rel) + (LANG === 'cs' ? ' %' : '%'), value: '' }];
         tip.show(lines, null, x(r.year), mt + 6);
       }).on('mouseleave', () => { rule.style('display', 'none'); tip.hide(); });
     });
@@ -1383,7 +1408,7 @@ body{padding:1.5rem 1rem 3rem;}
     const convColor = (v) => (Math.round(v * 100) / 100 >= 0 ? 'var(--color-ok)' : 'var(--color-bad)');
     const sum = document.createElement('div');
     sum.className = 'eis-sum';
-    { const p = document.createElement('p'); p.style.margin = '0'; p.textContent = L("The charts show the total size of the change of each indicator over the years 2019-2026 for Czechia. The vertical black line expresses this level for the EU. To the right, the difference between Czechia and the EU is shown in the “Convergence” column. The “Benchmark SII CZ/EU 2026” column shows the benchmark value from the latest round of EIS measurement in 2026 for each indicator.", "Grafy ukazují celkovou velikost změny jednotlivých ukazatelů za roky 2019-2026 pro ČR. Svislá černá čára vyjadřuje tuto úroveň pro EU. Napravo je rozdíl mezi ČR a EU vyjádřen ve sloupci „Konvergence“. Sloupce \"Benchmark SII ČR/EU 2026\" ukazuje hodnotu benchmarku z posledního kola měření EIS v roce 2026 pro každý indikátor."); sum.append(p); }
+    { const p = document.createElement('p'); p.style.margin = '0'; p.textContent = L("The charts show the total size of the change of each indicator over the years 2019-2026 for Czechia. The vertical black line expresses this level for the EU. The overall difference between Czechia and the EU in 2019-2026 is shown in the “Convergence” column. The “CZ/EU ratio 2026” column shows the benchmark value from the latest round of EIS measurement in 2026.", "Grafy ukazují celkovou velikost změny jednotlivých ukazatelů za roky 2019-2026 pro ČR. Svislá černá čára vyjadřuje tuto úroveň pro EU. Souhrnný rozdíl mezi ČR a EU v letech 2019-2026 je vyjádřen ve sloupci „Konvergence“. Sloupec \"Poměr ČR/EU 2026\" ukazuje hodnotu benchmarku z posledního kola měření EIS v roce 2026."); sum.append(p); }
     box.append(sum);
     if (!comps.length) {
       const em = document.createElement('div'); em.className = 'eis-empty';
@@ -1401,7 +1426,7 @@ body{padding:1.5rem 1rem 3rem;}
 
     const W = Math.max(280, box.clientWidth || 600);
     const Lw = Math.min(300, Math.max(140, W * 0.4));
-    const pad = 46, convW = 74, ratioW = 78, btnW = 92;
+    const pad = 46, convW = 74, ratioW = 96, btnW = 92;   // ratioW: wide enough for the two-line header "Poměr ČR/EU" / "2026"
     const xr = Math.max(Lw + pad + 60, W - pad - convW - ratioW - btnW - 24);
     const colX = xr + pad + convW - 6;
     const ratioX = colX + ratioW;
@@ -1448,23 +1473,11 @@ body{padding:1.5rem 1rem 3rem;}
         svg.append('text').attr('class', 'strong').attr('x', 15).attr('y', cyh).attr('dy', '0.32em').text(wgName(it.wg));
         if (!convHead && Object.keys(euTick).length) {
           convHead = true;
-          const ch = svg.append('text').attr('class', 'strong').attr('x', colX).attr('y', cyh - 14).attr('text-anchor', 'end').style('cursor', 'help');
+          // the two column headers start at the same height (top-aligned); no hover text
+          const ch = svg.append('text').attr('class', 'strong').attr('x', colX).attr('y', cyh - 28).attr('text-anchor', 'end');
           [L('Convergence', 'Konvergence'), compsAll[0].t0 + '–' + compsAll[0].t].forEach((ln, i) => ch.append('tspan').attr('x', colX).attr('dy', i === 0 ? '0.32em' : 14).text(ln));
-          // hovering over the header explains what convergence is
-          const convTip = L('For each year the difference in levels between the EU and Czechia is calculated, and convergence expresses the net score of the differences over the 8-year period. It shows by how many percentage points Czechia moves closer to, or further away from, the EU in this period.',
-            'Pro každý rok je spočítán rozdíl úrovní mezi EU a ČR a konvergence vyjadřuje čisté skóre rozdílů za období 8mi let. Ukazuje, o kolik p.b. ČR v tomto období se vůči EU přibližuje nebo vzdaluje.');
-          svg.append('rect').attr('x', colX - 92).attr('y', cyh - 24).attr('width', 92).attr('height', 34).style('fill', 'transparent').style('cursor', 'help')
-            .on('mouseenter mousemove', () => tip.show([], convTip, colX - 92, cyh - 8, 'right'))
-            .on('mouseleave', () => tip.hide());
           const rh = svg.append('text').attr('class', 'strong').attr('x', ratioX).attr('y', cyh - 28).attr('text-anchor', 'end');
-          ['Benchmark', L('SII CZ/EU', 'SII ČR/EU'), String(lastYR)].forEach((ln, i) => rh.append('tspan').attr('x', ratioX).attr('dy', i === 0 ? '0.32em' : 14).text(ln));
-          rh.style('cursor', 'help');
-          // hovering over the header explains the column
-          const ratioTip = L('CZ/EU ratio of the given indicator in 2026, expressing national performance relative to the EU (= 100%). Individual indicators can be quite volatile from year to year, see the charts in the section “Trends: Czechia and the EU benchmark, year by year”.',
-            'Poměr ČR/EU v roce 2026 daného indikátoru vyjadřující národní výkon vůči EU (= 100 %). Jednotlivé indikátory mohou být meziročně značně volatilní, viz grafy v sekci „Trendy: Česko a průměr EU podle let “).');
-          svg.append('rect').attr('x', ratioX - 76).attr('y', cyh - 39).attr('width', 76).attr('height', 48).style('fill', 'transparent').style('cursor', 'help')
-            .on('mouseenter mousemove', () => ratioTip && tip.show([], ratioTip, ratioX - 76, cyh - 16, 'right'))
-            .on('mouseleave', () => tip.hide());
+          [L('CZ/EU ratio', 'Poměr ČR/EU'), String(lastYR)].forEach((ln, i) => rh.append('tspan').attr('x', ratioX).attr('dy', i === 0 ? '0.32em' : 14).text(ln));
         }
         yy += hh; return;
       }
@@ -1797,7 +1810,7 @@ body{padding:1.5rem 1rem 3rem;}
       svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', Math.max(p.r + 3, 10)).style('fill', 'transparent')
         .on('mouseenter mousemove', () => tip.show([
           { color, ring, label: wgName(p.wg), value: '', space: 8 },
-          { label: L('Benchmark SII CZ/EU ' + lastY, 'Benchmark SII ČR/EU ' + lastY), value: f1(p.ratio) + (LANG === 'cs' ? ' %' : '%') },
+          { label: L('CZ/EU ratio ' + lastY, 'Poměr ČR/EU ' + lastY), value: f1(p.ratio) + (LANG === 'cs' ? ' %' : '%') },
           { label: L('Convergence', 'Konvergence'), value: s2(p.conv) }
         ], p.code + '  ' + p.name, cx + p.r, cy, 'right'))
         .on('mouseleave', () => tip.hide());
